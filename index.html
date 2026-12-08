@@ -1,27 +1,128 @@
 <!DOCTYPE html>
-<html lang="dk">
+<html lang="da">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forside | Franske Brocante</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
         rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-    <title>Forside</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js.js" defer></script>
 </head>
 
 <body>
+
+    <header>
+        <!-- Topbar med åbningstider -->
+        <p class="topbar">Åbningstider: Lørdage kl 10 - 15 &amp; efter aftale</p>
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+            <span class="logo-symbol">&#x269C;&#xFE0E;</span>
+            <span class="logo-tekst">Franske Brocante</span>
+        </a>
+
+        <!-- Navigation + ikoner -->
+        <div class="nav-wrapper">
+            <nav>
+                <ul class="menu">
+                    <li><a href="#">Produkter</a></li>
+                    <li><a href="erhverv.html">Til erhverv</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="#">Om os</a></li>
+                </ul>
+            </nav>
+
+            <div class="ikoner">
+                <a href="#" aria-label="Min konto">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="7" r="4" />
+                        <path d="M4 22v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2z" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Kurv">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 7h16l-1.5 15h-13z" />
+                        <path d="M8 7V5a4 4 0 0 1 8 0v2" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Søg">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10" cy="10" r="7" />
+                        <path d="M15 15l7 6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero med slider -->
+        <section class="hero">
+            <!-- Slide 1 (kun den første er h1 - der må kun være én h1 pr. side) -->
+            <div class="slide slide-lys aktiv">
+                <img src="img/krukker.webp" alt="Krukker">
+                <div class="hero-indhold">
+                    <h1 class="hero-titel">Franske vintage fund med historie</h1>
+                    <a href="#" class="knap">Udforsk universet</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide slide-moerk">
+                <img src="img/billedslide2.webp" alt="Isskåle">
+                <div class="hero-indhold">
+                    <h2 class="hero-titel">Servering med fransk charme</h2>
+                    <a href="#" class="knap">Udforsk borddækning</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide slide-lys slide-lys-midte">
+                <img src="img/billedslide3.webp" alt="Tallerkener">
+                <div class="hero-indhold">
+                    <h2 class="hero-titel">Håndplukkede porcelænsfund</h2>
+                    <a href="#" class="knap">Udforsk porcelæn</a>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="slide">
+                <img src="img/billedslide4.webp" alt="Champagnekøler">
+                <div class="hero-indhold">
+                    <h2 class="hero-titel">Elegante fund til festlige stunder</h2>
+                    <a href="#" class="knap">Udforsk champagnekølere</a>
+                </div>
+            </div>
+
+            <!-- Prikkerne under slideren (bygges af js.js) -->
+            <div class="prikker"></div>
+        </section>
+
+        <!-- Kategorier -->
+        <section class="kategorier">
+            <a href="#" class="kategori">
+                <img src="img/tallerkener.webp" alt="Porcelænstallerkener">
+                <span class="knap">Bordet</span>
+            </a>
+            <a href="#" class="kategori">
+                <img src="img/koeler.webp" alt="Champagnekøler">
+                <span class="knap">Baren</span>
+            </a>
+            <a href="#" class="kategori">
+                <img src="img/isskaale.webp" alt="Dessertskåle">
+                <span class="knap">Desserten</span>
+            </a>
+            <a href="#" class="kategori">
+                <img src="img/kruk.webp" alt="Krukker">
+                <span class="knap">Indretning</span>
+            </a>
+        </section>
+    </main>
 
 </body>
 

@@ -1,0 +1,329 @@
+/* =========================================
+   FARVER OG FONTE
+   ========================================= */
+:root {
+    --baggrund: #E1DAD1;
+    --topbar: #A49F91;
+    --knap: #989486;
+    --beige: #DBCAB3; /* bruges til hero-overskrifterne */
+    --hero-hinde: rgba(0, 0, 0, 0.3); /* mørk hinde over billederne, så den hvide tekst kan ses. 0 = ingen, 1 = helt sort */
+    --tekst: #4B473C;
+    --tekst-moerk: #2E2B24; /* bruges på topbar og knapper for at få nok kontrast */
+    --logo: #66635D;
+
+    --font-overskrift: "Cormorant Garamond", serif;
+    --font-underoverskrift: "Playfair Display", serif;
+    --font-tekst: "Montserrat", sans-serif;
+}
+
+/* Underoverskrifter */
+h2,
+h3 {
+    font-family: var(--font-underoverskrift);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--baggrund);
+    color: var(--tekst);
+    font-family: var(--font-tekst);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Fælles knap-stil (bruges i hero og kategorier) */
+.knap {
+    display: inline-block;
+    background-color: rgba(46, 43, 36, 0.35); /* den mørkebrune farve (#2E2B24) med 35 % opacity */
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    padding: 0.8rem 2.2rem;
+    font-family: var(--font-overskrift);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Ved hover fyldes knappen hvid */
+.knap:hover {
+    background-color: #FFFFFF;
+    color: var(--tekst-moerk);
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+.topbar {
+    background-color: var(--topbar);
+    color: var(--tekst-moerk);
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 1rem;
+}
+
+/* Logo: symbol med streger på hver side + navn */
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: fit-content;
+    margin: 1rem auto 0;
+    color: var(--logo);
+}
+
+.logo-symbol {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.logo-symbol::before,
+.logo-symbol::after {
+    content: "";
+    width: 7.5rem;
+    height: 2px;
+    background-color: var(--logo);
+}
+
+.logo-tekst {
+    font-family: var(--font-overskrift);
+    font-size: 2.1rem;
+    letter-spacing: 0.02em;
+}
+
+.nav-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.2rem 2rem 1.6rem;
+}
+
+.menu {
+    display: flex;
+    gap: 2.8rem;
+    list-style: none;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.ikoner {
+    position: absolute;
+    right: 2rem;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.ikoner svg {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: var(--tekst);
+    stroke-width: 1.5;
+}
+
+/* =========================================
+   HERO / SLIDER
+   ========================================= */
+.hero {
+    position: relative;
+    height: 42vw;
+    max-height: 640px;
+    min-height: 360px;
+    overflow: hidden;
+}
+
+/* Alle slides ligger oven i hinanden - kun den aktive er synlig.
+   visibility gør, at man ikke kan klikke på knapperne i de skjulte slides. */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s, visibility 1s;
+}
+
+.slide.aktiv {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mørk hinde over billedet, så den lyse tekst kan ses */
+.slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--hero-hinde);
+}
+
+.hero-indhold {
+    position: absolute;
+    inset: 0;
+    z-index: 1; /* ligger over hinden */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 1rem;
+}
+
+.hero-titel {
+    font-family: var(--font-overskrift);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    color: var(--beige);
+}
+
+/* Slides med lyse billeder: ingen hinde og brun overskrift.
+   (En mørk hinde ville gøre den brune tekst svær at læse) */
+.slide-lys::after {
+    background-color: transparent;
+}
+
+.slide-lys .hero-titel {
+    color: var(--tekst-moerk);
+}
+
+/* Slides med meget mønstrede/lyse billeder (fx porcelæn):
+   blød mørk skygge i midten bag teksten, som bliver lysere ud mod kanterne */
+.slide-moerk::after {
+    background: radial-gradient(ellipse 50% 45% at center,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.45) 50%,
+            rgba(0, 0, 0, 0.15) 100%);
+}
+
+/* Lys udgave: blød lys skygge i midten bag brun tekst (fx porcelæn) */
+.slide-lys-midte::after {
+    background: radial-gradient(ellipse 50% 45% at center,
+            rgba(225, 218, 209, 0.75) 0%,
+            rgba(225, 218, 209, 0.5) 50%,
+            rgba(225, 218, 209, 0) 100%);
+}
+
+.prikker {
+    z-index: 2;
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.4rem;
+}
+
+.prik {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: width 0.3s;
+}
+
+.prik.aktiv {
+    width: 90px;
+}
+
+/* =========================================
+   KATEGORIER
+   ========================================= */
+.kategorier {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* alle fire på én række */
+    gap: 1.2rem;
+    padding: 1.2rem 0 4rem;
+}
+
+.kategori {
+    position: relative;
+    aspect-ratio: 11 / 10;
+    overflow: hidden;
+}
+
+.kategori img {
+    transition: transform 0.4s;
+}
+
+.kategori:hover img {
+    transform: scale(1.04);
+}
+
+/* Samme mørke hinde som i hero - bliver lidt lysere ved hover */
+.kategori::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--hero-hinde);
+    transition: background-color 0.4s;
+}
+
+.kategori:hover::after {
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+.kategori .knap {
+    z-index: 1; /* ligger over den mørke hinde */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   MOBIL
+   ========================================= */
+@media (max-width: 800px) {
+    .menu {
+        gap: 1.2rem;
+        font-size: 1rem;
+    }
+
+    .nav-wrapper {
+        flex-direction: column-reverse;
+        gap: 1rem;
+    }
+
+    .ikoner {
+        position: static;
+    }
+
+    /* På mobil: to og to */
+    .kategorier {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .kategori .knap {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+    }
+}
