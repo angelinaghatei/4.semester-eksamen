@@ -1,0 +1,114 @@
+/* KONTAKT - kun styles til kontakt.html (bruges sammen med style.css) */
+
+/* =========================================
+   KONTAKT
+   ========================================= */
+.kontakt-indhold {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 1.2rem 5rem;
+}
+
+.kontakt-blok + .kontakt-blok {
+    margin-top: 2.8rem;
+}
+
+.kontakt-blok + .skriv-til-os {
+    margin-top: 4.5rem;
+}
+
+.kontakt-blok h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.kontakt-blok p {
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.kontakt-blok strong {
+    font-weight: 600;
+}
+
+.kontakt-blok a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Formular: to felter pr. række, beskedfeltet fylder hele bredden */
+.kontakt-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.kontakt-form input,
+.kontakt-form textarea {
+    font-family: var(--font-tekst);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--tekst);
+    background-color: var(--anm-baggrund);
+    border: 4px solid var(--tekst);
+    padding: 0.4rem 0.8rem;
+}
+
+.kontakt-form input::placeholder,
+.kontakt-form textarea::placeholder {
+    color: var(--tekst);
+}
+
+.kontakt-form textarea {
+    grid-column: 1 / -1; /* fra første til sidste kolonne */
+    min-height: 180px;
+    margin-top: 0.8rem;
+    resize: vertical;
+}
+
+.kontakt-form button {
+    justify-self: start;
+    margin-top: 0.8rem;
+    padding: 0.5rem 2.5rem;
+    font-family: var(--font-tekst);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--tekst-moerk);
+    background-color: var(--topbar);
+    border: 4px solid var(--tekst);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.kontakt-form button:hover {
+    background-color: #FFFFFF;
+}
+
+.kontakt-form[hidden] {
+    display: none;
+}
+
+.kontakt-tak {
+    font-weight: 600;
+}
+
+/* Tydelig markering af det felt, man skriver i (tilgængelighed) */
+.kontakt-form input:focus,
+.kontakt-form textarea:focus {
+    outline: 3px solid var(--tekst-moerk);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   MOBIL
+   ========================================= */
+@media (max-width: 800px) {
+    .kontakt-blok h2 {
+        font-size: 1.7rem;
+    }
+
+    .kontakt-form {
+        grid-template-columns: 1fr;
+    }
+}

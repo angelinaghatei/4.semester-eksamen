@@ -196,3 +196,20 @@ if (burger) {
         }
     });
 }
+
+
+// =========================================
+// KONTAKTFORMULAR
+// Ligesom nyhedsbrevet: ingen server, så vi viser en tak-besked.
+// =========================================
+
+const kontaktForm = document.querySelector(".kontakt-form");
+
+if (kontaktForm) {
+    kontaktForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        kontaktForm.hidden = true;
+        document.querySelector(".kontakt-tak").hidden = false;
+    });
+}

@@ -1,3 +1,5 @@
+/* FÆLLES STYLES - bruges af alle sider (farver, fonte, knapper, header, footer) */
+
 /* =========================================
    FARVER OG FONTE
    ========================================= */
@@ -73,6 +75,29 @@ img {
     color: var(--tekst-moerk);
 }
 
+/* Knap-variant til lys baggrund: samme stil, men brun i stedet for hvid */
+.knap-moerk {
+    color: var(--tekst-moerk);
+    border-color: var(--tekst-moerk);
+    background-color: transparent;
+    text-transform: none; /* almindelige bogstaver i stedet for store */
+}
+
+.knap-moerk:hover {
+    background-color: #FFFFFF;
+    color: var(--tekst-moerk);
+}
+
+/* Skjuler tekst visuelt, men skærmlæsere kan stadig læse den */
+.skjult {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
 /* =========================================
    HEADER
    ========================================= */
@@ -123,7 +148,8 @@ header {
     font-weight: 500;
 }
 
-.menu a:hover {
+.menu a:hover,
+.menu a[aria-current="page"] {
     text-decoration: underline;
     text-underline-offset: 6px;
 }
@@ -156,643 +182,6 @@ header {
     border: none;
     padding: 0;
     cursor: pointer;
-}
-
-/* =========================================
-   HERO / SLIDER
-   ========================================= */
-.hero {
-    position: relative;
-    height: 42vw;
-    max-height: 640px;
-    min-height: 360px;
-    overflow: hidden;
-}
-
-/* Billedslider */
-.slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 1s, visibility 1s;
-}
-
-.slide.aktiv {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Zoom-effekt: billedet starter zoomet ind og zoomer langsomt ud,
-   hver gang et slide bliver aktivt */
-.slide.aktiv img {
-    animation: zoomUd 1s ease-out forwards;
-}
-
-@keyframes zoomUd {
-    from {
-        transform: scale(1.15);
-    }
-
-    to {
-        transform: scale(1);
-    }
-}
-
-/* Overskrift og knap glider op nedefra, når et slide bliver aktivt.
-   Knappen kommer lidt efter overskriften (animation-delay). */
-.slide.aktiv .hero-titel,
-.slide.aktiv .knap {
-    animation: glidOp 0.8s ease-out both;
-}
-
-.slide.aktiv .knap {
-    animation-delay: 0.2s;
-}
-
-@keyframes glidOp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Slå animationerne fra for brugere, der har bedt om mindre bevægelse i deres styresystem */
-@media (prefers-reduced-motion: reduce) {
-
-    .slide.aktiv img,
-    .slide.aktiv .hero-titel,
-    .slide.aktiv .knap {
-        animation: none;
-    }
-}
-
-/* Mørk hinde over billedet, så den lyse tekst kan ses */
-.slide::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--hero-hinde);
-}
-
-.hero-indhold {
-    position: absolute;
-    inset: 0;
-    z-index: 1; /* ligger over hinden */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    text-align: center;
-    padding: 1rem;
-}
-
-.hero-titel {
-    font-family: var(--font-overskrift);
-    font-weight: 600;
-    font-size: clamp(2.2rem, 5vw, 4.2rem);
-    color: var(--beige);
-}
-
-/* Slides med lyse billeder: ingen hinde og brun overskrift.
-   (En mørk hinde ville gøre den brune tekst svær at læse) */
-.slide-lys::after {
-    background-color: transparent;
-}
-
-.slide-lys .hero-titel {
-    color: var(--tekst-moerk);
-}
-
-/* Knapperne i hero-slideren med almindelige bogstaver */
-.hero .knap {
-    text-transform: none;
-}
-
-/* Slides med meget mønstrede/lyse billeder (fx porcelæn):
-   blød mørk skygge i midten bag teksten, som bliver lysere ud mod kanterne */
-.slide-moerk::after {
-    background: radial-gradient(ellipse 50% 45% at center,
-            rgba(0, 0, 0, 0.6) 0%,
-            rgba(0, 0, 0, 0.45) 50%,
-            rgba(0, 0, 0, 0.15) 100%);
-}
-
-/* Lys udgave: blød lys skygge i midten bag brun tekst (fx porcelæn) */
-.slide-lys-midte::after {
-    background: radial-gradient(ellipse 50% 45% at center,
-            rgba(225, 218, 209, 0.75) 0%,
-            rgba(225, 218, 209, 0.5) 50%,
-            rgba(225, 218, 209, 0) 100%);
-}
-
-.prikker {
-    z-index: 2;
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 0.4rem;
-}
-
-.prik {
-    width: 10px;
-    height: 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-    cursor: pointer;
-    transition: width 0.3s;
-}
-
-.prik.aktiv {
-    width: 90px;
-}
-
-/* =========================================
-   KATEGORIER
-   ========================================= */
-.kategorier {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* alle fire på én række */
-    gap: 1.2rem;
-    padding: 1.2rem 1.2rem 4rem; /* top - sider - bund */
-}
-
-.kategori {
-    position: relative;
-    aspect-ratio: 11 / 10;
-    overflow: hidden;
-}
-
-.kategori img {
-    transition: transform 0.4s;
-}
-
-.kategori:hover img {
-    transform: scale(1.04);
-}
-
-/* Samme mørke hinde som i hero - bliver lidt lysere ved hover */
-.kategori::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: var(--hero-hinde);
-    transition: background-color 0.4s;
-}
-
-.kategori:hover::after {
-    background-color: rgba(0, 0, 0, 0.15);
-}
-
-.kategori .knap {
-    z-index: 1; /* ligger over den mørke hinde */
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-/* =========================================
-   PRODUKT-SLIDERE (Nyeste produkter / Udvalgte favoritter)
-   ========================================= */
-.produkt-sektion {
-    padding: 2rem 0 4rem;
-}
-
-.produkt-sektion h2 {
-    text-align: center;
-    font-size: 2.6rem;
-    font-weight: 500;
-    margin-bottom: 2rem;
-}
-
-.produkt-slider {
-    position: relative;
-}
-
-/* Rækken af kort - kan scrolles vandret */
-.produkt-liste {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding: 0 1.2rem;
-    scrollbar-width: none; /* skjul scrollbar (Firefox) */
-}
-
-.produkt-liste::-webkit-scrollbar {
-    display: none; /* skjul scrollbar (Chrome/Safari) */
-}
-
-.produkt-kort {
-    flex: 0 0 300px; /* hvert kort er 300px bredt og krymper ikke */
-    scroll-snap-align: start;
-    background-color: var(--kort);
-    border: 1px solid var(--kort-kant);
-    border-radius: 4px;
-    padding: 1rem 1rem 1.6rem;
-    text-align: center;
-}
-
-.produkt-kort img {
-    height: auto;
-    aspect-ratio: 1 / 0.95;
-    margin-bottom: 1rem;
-}
-
-.produkt-kort h3 {
-    font-family: var(--font-tekst);
-    font-size: 1.1rem;
-    font-weight: 600;
-}
-
-.produkt-kort p {
-    font-size: 1.1rem;
-}
-
-/* Runde pile i siderne */
-.pil {
-    position: absolute;
-    top: 40%;
-    transform: translateY(-50%);
-    z-index: 1;
-    width: 4rem;
-    height: 4rem;
-    border: none;
-    border-radius: 50%;
-    background-color: var(--tekst);
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: background-color 0.2s;
-}
-
-.pil:hover {
-    background-color: var(--tekst-moerk);
-}
-
-.pil svg {
-    width: 1.8rem;
-    height: 1.8rem;
-    fill: none;
-    stroke: var(--topbar);
-    stroke-width: 1.5;
-}
-
-.pil-venstre {
-    left: 1.2rem;
-}
-
-.pil-hoejre {
-    right: 1.2rem;
-}
-
-/* =========================================
-   TIL ERHVERV
-   ========================================= */
-.erhverv-boks {
-    max-width: 900px;
-    margin: 2rem auto 5rem;
-    padding: 3.5rem 3rem;
-    background-color: var(--boks);
-    border: 2px solid var(--tekst);
-    border-radius: 40px;
-    text-align: center;
-}
-
-.erhverv-boks h2 {
-    font-size: 2.3rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-}
-
-.erhverv-boks p {
-    max-width: 680px;
-    margin: 0 auto 1.2rem; /* sidste tal = afstand ned til knappen */
-    font-size: 1.2rem;
-    line-height: 1.5;
-}
-
-/* Knap-variant til lys baggrund: samme stil, men brun i stedet for hvid */
-.knap-moerk {
-    color: var(--tekst-moerk);
-    border-color: var(--tekst-moerk);
-    background-color: transparent;
-    text-transform: none; /* almindelige bogstaver i stedet for store */
-}
-
-.knap-moerk:hover {
-    background-color: #FFFFFF;
-    color: var(--tekst-moerk);
-}
-
-/* =========================================
-   OM OS
-   ========================================= */
-.om-os {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem 1.2rem 5rem;
-    scroll-margin-top: 200px; /* så overskriften ikke gemmer sig under den faste header, når man klikker "Om os" */
-}
-
-/* Billede til venstre, tekst til højre */
-.om-os-top {
-    display: grid;
-    grid-template-columns: 2fr 3fr; /* billedet fylder 2 dele, teksten 3 dele */
-    gap: 3rem;
-    align-items: center;
-}
-
-.om-os-top img {
-    height: auto;
-    aspect-ratio: 4 / 5;
-}
-
-.om-os-tekst h2 {
-    font-size: 1.9rem; /* størrelse på "Velkommen til Franske Brocante" */
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-}
-
-.om-os-tekst p {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 1rem;
-}
-
-/* Showroom og kontakt side om side */
-.om-os-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 3.5rem;
-    padding-top: 3rem;
-    border-top: 1px solid var(--kort-kant);
-    text-align: center;
-}
-
-.om-os-info h3 {
-    font-family: var(--font-tekst);
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 0.4rem;
-}
-
-.om-os-info p {
-    font-size: 1.1rem;
-    line-height: 1.5;
-    margin-bottom: 0.8rem;
-}
-
-.om-os-info a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.fed {
-    font-weight: 600;
-}
-
-/* =========================================
-   ANMELDELSER
-   ========================================= */
-.anmeldelser {
-    position: relative;
-    background-color: var(--anm-baggrund);
-    border-top: 2px solid var(--logo);
-    border-bottom: 2px solid var(--logo);
-    padding: 2.5rem 7rem 1.8rem;
-    margin-bottom: 4rem;
-    text-align: center;
-}
-
-/* Alle anmeldelser ligger i samme celle oven i hinanden, så sektionen altid
-   er lige så høj som den længste anmeldelse og ikke hopper, når man skifter */
-.anm-liste {
-    display: grid;
-    align-items: center;
-}
-
-.anmeldelse {
-    grid-area: 1 / 1;
-    visibility: hidden;
-}
-
-/* Kun den aktive anmeldelse vises */
-.anmeldelse.aktiv {
-    visibility: visible;
-}
-
-.anmeldelse blockquote {
-    font-family: var(--font-underoverskrift);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 0.6rem;
-}
-
-.anmeldelse figcaption {
-    font-size: 1.3rem;
-}
-
-/* Tynde pile i siderne */
-.anm-pil {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.anm-pil svg {
-    width: 3.5rem;
-    height: 3.5rem;
-    fill: none;
-    stroke: var(--tekst);
-    stroke-width: 1;
-}
-
-.anm-forrige {
-    left: 3rem;
-}
-
-.anm-naeste {
-    right: 3rem;
-}
-
-.anm-prikker {
-    display: flex;
-    justify-content: center;
-    gap: 0.3rem;
-    margin-top: 1.5rem;
-}
-
-.anm-prik {
-    width: 12px;
-    height: 12px;
-    border: none;
-    border-radius: 50%;
-    background-color: var(--topbar);
-    cursor: pointer;
-}
-
-.anm-prik.aktiv {
-    background-color: var(--tekst);
-}
-
-/* =========================================
-   LAD DIG INSPIRERE
-   ========================================= */
-.inspiration {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 2rem 1.2rem 5rem;
-}
-
-.inspiration h2 {
-    text-align: center;
-    font-size: 2.6rem;
-    font-weight: 700;
-}
-
-.inspiration-intro {
-    text-align: center;
-    font-size: 1.2rem;
-    margin: 0.5rem 0 2.5rem;
-}
-
-.inspiration-kort {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    max-width: 800px; /* ret tallet for at gøre billederne større/mindre */
-    margin: 0 auto;
-}
-
-.inspiration-kort img {
-    height: auto;
-    aspect-ratio: 16 / 15;
-    margin-bottom: 1.5rem;
-}
-
-.inspiration-kort h3 {
-    font-family: var(--font-tekst);
-    font-size: 1.5rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
-}
-
-.inspiration-kort p {
-    font-size: 1.15rem;
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-    max-width: 30rem;
-}
-
-.understreget-link {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--tekst-moerk);
-    text-decoration: underline;
-    text-underline-offset: 6px;
-}
-
-.understreget-link:hover {
-    text-decoration-thickness: 2px;
-}
-
-/* =========================================
-   NYHEDSBREV
-   ========================================= */
-.nyhedsbrev {
-    max-width: 840px;
-    margin: 0 auto 5rem;
-    padding: 2.5rem 2rem 3rem;
-    background-color: var(--anm-baggrund);
-    border: 4px solid var(--tekst);
-    text-align: center;
-}
-
-.nyhedsbrev h2 {
-    font-family: var(--font-tekst);
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.nyhedsbrev p {
-    font-size: 1.4rem;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.nyhedsbrev-form {
-    display: flex;
-    justify-content: center;
-    gap: 0.8rem;
-    margin-top: 2.5rem;
-}
-
-.nyhedsbrev-form input,
-.nyhedsbrev-form button {
-    font-family: var(--font-tekst);
-    font-size: 1.4rem;
-    color: var(--tekst);
-    background-color: transparent;
-    border: 4px solid var(--tekst);
-    padding: 0.6rem 1.2rem;
-}
-
-.nyhedsbrev-form input {
-    width: 22rem;
-    max-width: 100%;
-    font-weight: 300;
-}
-
-.nyhedsbrev-form input::placeholder {
-    color: var(--tekst);
-}
-
-.nyhedsbrev-form button {
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.nyhedsbrev-form button:hover {
-    background-color: #FFFFFF;
-}
-
-/* display: flex ovenfor ville ellers overskrive hidden-attributten */
-.nyhedsbrev-form[hidden] {
-    display: none;
-}
-
-.nyhedsbrev .nyhedsbrev-tak {
-    margin-top: 2rem;
-    font-weight: 600;
-}
-
-/* Skjuler tekst visuelt, men skærmlæsere kan stadig læse den */
-.skjult {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 /* =========================================
@@ -876,6 +265,54 @@ footer ul {
 
 .footer-bund a:hover {
     text-decoration: underline;
+}
+
+/* =========================================
+   UNDERSIDER: BANNER (fx Kontakt)
+   ========================================= */
+.side-banner {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+}
+
+/* Blød mørk skygge i midten bag teksten, som bliver lysere ud mod kanterne
+   (samme løsning som i hero-slideren på forsiden) */
+.side-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 65% at center,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.45) 50%,
+            rgba(0, 0, 0, 0.1) 100%);
+}
+
+.side-banner-indhold {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+.side-banner h1 {
+    color: var(--beige); /* samme beige som hero-overskrifterne */
+    font-family: var(--font-overskrift);
+    font-size: 2.8rem;
+    font-weight: 600;
+}
+
+.side-banner p {
+    max-width: 640px;
+    font-size: 1.15rem;
+    font-weight: 500;
 }
 
 /* =========================================
@@ -964,106 +401,10 @@ footer ul {
         stroke-width: 1.2;
     }
 
-    /* På mobil: to og to */
-    .kategorier {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .kategori .knap {
-        font-size: 1rem;
-        padding: 0.5rem 1rem;
-    }
-
-    .produkt-kort {
-        flex-basis: 220px;
-    }
-
-    .pil {
-        width: 3rem;
-        height: 3rem;
-    }
-
-    .erhverv-boks {
-        margin: 2rem 1.2rem 4rem;
-        padding: 2.5rem 1.5rem;
-        border-radius: 24px;
-    }
-
-    .om-os-top,
-    .om-os-info {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .om-os-tekst {
-        text-align: center;
-    }
-
-    .anmeldelser {
-        padding: 2rem 3.5rem 1.5rem;
-    }
-
-    .anmeldelse blockquote {
-        font-size: 1.4rem;
-    }
-
-    .anm-forrige {
-        left: 0.5rem;
-    }
-
-    .anm-naeste {
-        right: 0.5rem;
-    }
-
-    .anm-pil svg {
-        width: 2.2rem;
-        height: 2.2rem;
-    }
-
-    .inspiration-kort {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
-
-    .nyhedsbrev {
-        margin: 0 1.2rem 4rem;
-        padding: 2rem 1.2rem;
-    }
-
-    .nyhedsbrev p {
-        font-size: 1.1rem;
-    }
-
-    .nyhedsbrev-form {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .nyhedsbrev-form input,
-    .nyhedsbrev-form button {
-        font-size: 1.1rem;
-        width: 100%;
-    }
-
     /* Footer: to og to kolonner */
     .footer-kolonner {
         grid-template-columns: 1fr 1fr;
         row-gap: 2.5rem;
-    }
-
-    /* Mindre billede i Om os - centreret */
-    .om-os-top img {
-        width: 75%; /* ret procenten for at gøre billedet større/mindre på mobil */
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    /* Lad dig inspirere: hele kortet (billede, tekst og link) gøres smallere og centreres,
-       så teksten starter samme sted som billedet */
-    .inspiration-kort article {
-        width: 75%; /* ret procenten for at gøre kortene større/mindre på mobil */
-        margin-left: auto;
-        margin-right: auto;
     }
 
     /* Mindre knapper på mobil (hero og erhverv) */
@@ -1072,13 +413,17 @@ footer ul {
         padding: 0.6rem 1.4rem;
     }
 
-    /* Alle underoverskrifter (sektionsoverskrifter) har samme størrelse på mobil */
-    .produkt-sektion h2,
-    .erhverv-boks h2,
-    .om-os-tekst h2,
-    .inspiration h2,
-    .nyhedsbrev h2 {
-        font-size: 1.7rem;
+    /* Kontakt */
+    .side-banner {
+        height: 240px;
+    }
+
+    .side-banner h1 {
+        font-size: 2.2rem;
+    }
+
+    .side-banner p {
+        font-size: 1rem;
     }
 
     /* Nederste linje i footeren på én linje */
