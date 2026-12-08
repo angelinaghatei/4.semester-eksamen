@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="js.js" defer></script>
@@ -21,6 +21,21 @@
 
     <!-- Header med logo og menu - følger med når man scroller -->
     <header>
+        <!-- Kun på mobil: burgerknap + søg i venstre side -->
+        <div class="mobil-venstre">
+            <button class="burger" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 5h20M2 12h20M2 19h20" />
+                </svg>
+            </button>
+            <a href="#" class="ikon" aria-label="Søg">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="M15 15l7 6" />
+                </svg>
+            </a>
+        </div>
+
         <!-- Logo -->
         <a href="index.html" class="logo">
             <img src="img/logo.webp" alt="Franske Brocante - til forsiden">
@@ -28,7 +43,13 @@
 
         <!-- Navigation + ikoner -->
         <div class="nav-wrapper">
-            <nav>
+            <!-- På mobil bliver nav til en menu, der glider ind fra venstre -->
+            <nav id="hovedmenu" class="hovedmenu">
+                <button class="luk-menu" aria-label="Luk menu">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 3l18 18M21 3L3 21" />
+                    </svg>
+                </button>
                 <ul class="menu">
                     <li><a href="#">Produkter</a></li>
                     <li><a href="erhverv.html">Til erhverv</a></li>
@@ -50,7 +71,8 @@
                         <path d="M8 7V5a4 4 0 0 1 8 0v2" />
                     </svg>
                 </a>
-                <a href="#" aria-label="Søg">
+                <!-- Søg her vises kun på desktop - på mobil ligger den ved burgeren -->
+                <a href="#" class="ikon-soeg-desktop" aria-label="Søg">
                     <svg viewBox="0 0 24 24">
                         <circle cx="10" cy="10" r="7" />
                         <path d="M15 15l7 6" />
@@ -334,6 +356,55 @@
             <p class="nyhedsbrev-tak" hidden>Tak for din tilmelding!</p>
         </section>
     </main>
+
+    <footer>
+        <div class="footer-kolonner">
+            <div>
+                <h2>Kontakt</h2>
+                <address>
+                    <p>E-mail: <a href="mailto:mia@fransk-brocante.dk">mia@fransk-brocante.dk</a></p>
+                    <p>Tlf nr.: <a href="tel:+4521466040">21 46 60 40</a></p>
+                    <p>Adresse: Smallegade 28<br>2000 Frederiksberg</p>
+                </address>
+            </div>
+
+            <div>
+                <h2>Åbningstider</h2>
+                <p>Lørdag kl. 10-15</p>
+                <p>Besøg efter aftale</p>
+            </div>
+
+            <div>
+                <h2>Information</h2>
+                <ul>
+                    <li><a href="index.html#om-os">Om os</a></li>
+                    <li><a href="erhverv.html">Erhverv</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Levering</a></li>
+                    <li><a href="#">Retur- og reklamationsret</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>Følg os</h2>
+                <a href="https://www.instagram.com/fransk_brocante/" class="instagram" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="1" y="1" width="22" height="22" rx="6" class="ig-baggrund" />
+                        <rect x="5.5" y="5.5" width="13" height="13" rx="3.5" class="ig-streg" />
+                        <circle cx="12" cy="12" r="3" class="ig-streg" />
+                        <circle cx="16" cy="8" r="0.6" class="ig-prik" />
+                    </svg>
+                    @fransk_brocante
+                </a>
+            </div>
+        </div>
+
+        <p class="footer-bund">
+            <a href="#">Handels- og leveringsbetingelser</a> •
+            <a href="#">Privatpolitik</a> •
+            © Franske Brocante
+        </p>
+    </footer>
 
 </body>
 

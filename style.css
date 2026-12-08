@@ -9,6 +9,8 @@
     --kort-kant: #958E84;
     --boks: #E7DBCA;
     --anm-baggrund: #DAD1C3;
+    --menu-baggrund: #E6E0D8;
+    --menu-kant: #CFCAC3;
     --beige: #DBCAB3; /* bruges til hero-overskrifterne */
     --hero-hinde: rgba(0, 0, 0, 0.3); /* mørk hinde over billederne, så den hvide tekst kan ses. 0 = ingen, 1 = helt sort */
     --tekst: #4B473C;
@@ -133,12 +135,27 @@ header {
     gap: 0.6rem;
 }
 
-.ikoner svg {
+.ikoner svg,
+.mobil-venstre svg {
     width: 2rem;
     height: 2rem;
     fill: none;
     stroke: var(--tekst);
     stroke-width: 1.5;
+}
+
+/* Burger, mobil-søg og luk-knap vises kun på mobil */
+.mobil-venstre,
+.luk-menu {
+    display: none;
+}
+
+.burger,
+.luk-menu {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
 /* =========================================
@@ -164,6 +181,55 @@ header {
 .slide.aktiv {
     opacity: 1;
     visibility: visible;
+}
+
+/* Zoom-effekt: billedet starter zoomet ind og zoomer langsomt ud,
+   hver gang et slide bliver aktivt */
+.slide.aktiv img {
+    animation: zoomUd 1s ease-out forwards;
+}
+
+@keyframes zoomUd {
+    from {
+        transform: scale(1.15);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Overskrift og knap glider op nedefra, når et slide bliver aktivt.
+   Knappen kommer lidt efter overskriften (animation-delay). */
+.slide.aktiv .hero-titel,
+.slide.aktiv .knap {
+    animation: glidOp 0.8s ease-out both;
+}
+
+.slide.aktiv .knap {
+    animation-delay: 0.2s;
+}
+
+@keyframes glidOp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slå animationerne fra for brugere, der har bedt om mindre bevægelse i deres styresystem */
+@media (prefers-reduced-motion: reduce) {
+
+    .slide.aktiv img,
+    .slide.aktiv .hero-titel,
+    .slide.aktiv .knap {
+        animation: none;
+    }
 }
 
 /* Mørk hinde over billedet, så den lyse tekst kan ses */
@@ -400,7 +466,7 @@ header {
     margin: 2rem auto 5rem;
     padding: 3.5rem 3rem;
     background-color: var(--boks);
-    border: 4px solid var(--tekst);
+    border: 2px solid var(--tekst);
     border-radius: 40px;
     text-align: center;
 }
@@ -444,7 +510,7 @@ header {
 /* Billede til venstre, tekst til højre */
 .om-os-top {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2fr 3fr; /* billedet fylder 2 dele, teksten 3 dele */
     gap: 3rem;
     align-items: center;
 }
@@ -455,7 +521,7 @@ header {
 }
 
 .om-os-tekst h2 {
-    font-size: 2.3rem;
+    font-size: 1.9rem; /* størrelse på "Velkommen til Franske Brocante" */
     font-weight: 700;
     margin-bottom: 1.5rem;
 }
@@ -611,6 +677,8 @@ header {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
+    max-width: 800px; /* ret tallet for at gøre billederne større/mindre */
+    margin: 0 auto;
 }
 
 .inspiration-kort img {
@@ -728,21 +796,172 @@ header {
 }
 
 /* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    border-top: 2px solid var(--logo);
+}
+
+.footer-kolonner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 3.5rem;
+}
+
+footer h2 {
+    font-family: var(--font-tekst);
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+}
+
+footer address {
+    font-style: normal; /* address er kursiv som standard */
+}
+
+.footer-kolonner p,
+.footer-kolonner li {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 0.7rem;
+}
+
+footer ul {
+    list-style: none;
+}
+
+.footer-kolonner a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.instagram {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.instagram svg {
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.ig-baggrund {
+    fill: var(--tekst);
+}
+
+.ig-streg {
+    fill: none;
+    stroke: var(--baggrund);
+    stroke-width: 1.5;
+}
+
+.ig-prik {
+    fill: var(--baggrund);
+}
+
+.footer-bund {
+    border-top: 1px solid var(--kort-kant);
+    padding: 1.2rem 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.footer-bund a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
    MOBIL
    ========================================= */
 @media (max-width: 800px) {
-    .menu {
-        gap: 1.2rem;
-        font-size: 1rem;
+
+    /* ---------- Mobil-header ----------
+       Tre kolonner: burger + søg | logo | konto + kurv */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        padding: 0.8rem 1.2rem;
     }
 
+    .mobil-venstre {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .logo {
+        margin: 0;
+    }
+
+    .logo img {
+        width: 170px;
+    }
+
+    /* nav-wrapper "forsvinder", så nav og ikoner bliver en del af header-griddet */
     .nav-wrapper {
-        flex-direction: column-reverse;
-        gap: 1rem;
+        display: contents;
     }
 
     .ikoner {
         position: static;
+        justify-self: end;
+    }
+
+    .ikon-soeg-desktop {
+        display: none;
+    }
+
+    /* ---------- Burgermenu ----------
+       Menuen ligger skjult uden for skærmen til venstre og glider ind,
+       når den får klassen "aaben" (sættes af js.js) */
+    .hovedmenu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(80vw, 320px);
+        height: auto; /* menuen er kun så høj som indholdet */
+        padding: 5rem 2rem 2.5rem; /* sidste tal = luft under "Om os" */
+        background-color: var(--menu-baggrund);
+        border: 2px solid var(--menu-kant);
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0.3s;
+    }
+
+    .hovedmenu.aaben {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 1.6rem;
+        font-size: 1.6rem;
+        font-weight: 600;
+    }
+
+    .luk-menu {
+        display: block;
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .luk-menu svg {
+        width: 2.2rem;
+        height: 2.2rem;
+        fill: none;
+        stroke: var(--tekst);
+        stroke-width: 1.2;
     }
 
     /* På mobil: to og to */
@@ -768,10 +987,6 @@ header {
         margin: 2rem 1.2rem 4rem;
         padding: 2.5rem 1.5rem;
         border-radius: 24px;
-    }
-
-    .erhverv-boks h2 {
-        font-size: 1.7rem;
     }
 
     .om-os-top,
@@ -828,5 +1043,49 @@ header {
     .nyhedsbrev-form button {
         font-size: 1.1rem;
         width: 100%;
+    }
+
+    /* Footer: to og to kolonner */
+    .footer-kolonner {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 2.5rem;
+    }
+
+    /* Mindre billede i Om os - centreret */
+    .om-os-top img {
+        width: 75%; /* ret procenten for at gøre billedet større/mindre på mobil */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Lad dig inspirere: hele kortet (billede, tekst og link) gøres smallere og centreres,
+       så teksten starter samme sted som billedet */
+    .inspiration-kort article {
+        width: 75%; /* ret procenten for at gøre kortene større/mindre på mobil */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Mindre knapper på mobil (hero og erhverv) */
+    .knap {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.4rem;
+    }
+
+    /* Alle underoverskrifter (sektionsoverskrifter) har samme størrelse på mobil */
+    .produkt-sektion h2,
+    .erhverv-boks h2,
+    .om-os-tekst h2,
+    .inspiration h2,
+    .nyhedsbrev h2 {
+        font-size: 1.7rem;
+    }
+
+    /* Nederste linje i footeren på én linje */
+    .footer-bund {
+        white-space: nowrap; /* tekst må ikke bryde over på ny linje */
+        font-size: 2.3vw; /* skriftstørrelsen følger skærmens bredde */
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
     }
 }

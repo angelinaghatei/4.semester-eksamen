@@ -156,3 +156,43 @@ tommeLinks.forEach(function (link) {
         event.preventDefault();
     });
 });
+
+
+// =========================================
+// BURGERMENU (mobil)
+// Burgeren åbner menuen, X'et lukker den.
+// Menuen lukker også, når man klikker på et link eller trykker Escape.
+// =========================================
+
+const burger = document.querySelector(".burger");
+const hovedmenu = document.querySelector(".hovedmenu");
+const lukMenu = document.querySelector(".luk-menu");
+
+function aabnMenu() {
+    hovedmenu.classList.add("aaben");
+    burger.setAttribute("aria-expanded", "true");
+    lukMenu.focus(); // flyt fokus ind i menuen (godt for tastatur og skærmlæser)
+}
+
+function lukMenuen() {
+    hovedmenu.classList.remove("aaben");
+    burger.setAttribute("aria-expanded", "false");
+}
+
+if (burger) {
+    burger.addEventListener("click", aabnMenu);
+    lukMenu.addEventListener("click", lukMenuen);
+
+    // Luk når man klikker på et link i menuen (fx "Om os")
+    hovedmenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", lukMenuen);
+    });
+
+    // Luk med Escape-tasten
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && hovedmenu.classList.contains("aaben")) {
+            lukMenuen();
+            burger.focus();
+        }
+    });
+}
