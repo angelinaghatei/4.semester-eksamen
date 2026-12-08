@@ -88,6 +88,19 @@ img {
     color: var(--tekst-moerk);
 }
 
+/* Understreget tekstlink (fx "Besøg vores blog" og "Læs mere om erhverv") */
+.understreget-link {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--tekst-moerk);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.understreget-link:hover {
+    text-decoration-thickness: 2px;
+}
+
 /* Skjuler tekst visuelt, men skærmlæsere kan stadig læse den */
 .skjult {
     position: absolute;
@@ -316,6 +329,32 @@ footer ul {
 }
 
 /* =========================================
+   TIL ERHVERV-BOKS (bruges på forsiden og kontaktsiden)
+   ========================================= */
+.erhverv-boks {
+    max-width: 900px;
+    margin: 2rem auto 5rem;
+    padding: 3.5rem 3rem;
+    background-color: var(--boks);
+    border: 2px solid var(--tekst);
+    border-radius: 40px;
+    text-align: center;
+}
+
+.erhverv-boks h2 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.erhverv-boks p {
+    max-width: 680px;
+    margin: 0 auto 1.2rem; /* sidste tal = afstand ned til knappen */
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* =========================================
    MOBIL
    ========================================= */
 @media (max-width: 800px) {
@@ -424,6 +463,16 @@ footer ul {
 
     .side-banner p {
         font-size: 1rem;
+    }
+
+    .erhverv-boks {
+        margin: 2rem 1.2rem 4rem;
+        padding: 2.5rem 1.5rem;
+        border-radius: 24px;
+    }
+
+    .erhverv-boks h2 {
+        font-size: 1.7rem;
     }
 
     /* Nederste linje i footeren på én linje */

@@ -100,6 +100,58 @@
     outline-offset: 2px;
 }
 
+/* Tekst til venstre, kort til højre.
+   Kortet står nederst (align-self: end), så bunden flugter med adresselinjen,
+   og afstanden mellem Kontaktoplysninger og Find vej er som normalt */
+.kontakt-info-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start; /* kolonnerne står tæt sammen i venstre side */
+    gap: 3rem;
+}
+
+.kontakt-info-grid .kort {
+    align-self: end;
+}
+
+/* Fjern afstanden under adressen, så den flugter præcist med bunden af kortet */
+.find-vej p:last-child {
+    margin-bottom: 0;
+}
+
+/* Google Maps-kort - lille og kvadratisk */
+.kort {
+    display: block;
+    width: 260px; /* ret tallet for at gøre kortet større/mindre */
+    aspect-ratio: 1 / 1;
+    border: 2px solid var(--kort-kant);
+    filter: grayscale(40%); /* dæmper kortets farver, så det passer til sidens rolige farver */
+}
+
+.kontakt-blok .skriv-intro {
+    margin-bottom: 1.2rem;
+}
+
+/* Erhvervsboksen ligger mellem "Find vej" og "Skriv til os" */
+.kontakt-indhold .erhverv-boks {
+    max-width: 620px; /* mindre boks end på forsiden */
+    margin: 4rem auto 0;
+    padding: 2.2rem 2rem;
+}
+
+.kontakt-indhold .erhverv-boks h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.kontakt-indhold .erhverv-boks p {
+    font-size: 1.05rem;
+}
+
+.erhverv-boks + .skriv-til-os {
+    margin-top: 4.5rem;
+}
+
 /* =========================================
    MOBIL
    ========================================= */
@@ -110,5 +162,11 @@
 
     .kontakt-form {
         grid-template-columns: 1fr;
+    }
+
+    /* På mobil: kortet under teksten */
+    .kontakt-info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 }

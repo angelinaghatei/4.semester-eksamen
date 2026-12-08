@@ -95,26 +95,48 @@
         </section>
 
         <div class="kontakt-indhold">
-            <!-- Kontaktoplysninger -->
-            <section class="kontakt-blok">
-                <h2>Kontaktoplysninger</h2>
-                <p><strong>E-mail:</strong> <a href="mailto:mia@fransk-brocante.dk">mia@fransk-brocante.dk</a></p>
-                <p><strong>Tlf Nr.:</strong> <a href="tel:+4521466040">21 46 60 40</a></p>
-                <p><strong>Instagram:</strong> <a href="https://www.instagram.com/fransk_brocante/" target="_blank"
-                        rel="noopener">fransk_brocante</a></p>
-            </section>
+            <!-- Grid: tekst (kontaktoplysninger + find vej) til venstre, kort til højre -->
+            <div class="kontakt-info-grid">
+                <div>
+                    <!-- Kontaktoplysninger -->
+                    <section class="kontakt-blok">
+                        <h2>Kontaktoplysninger</h2>
+                        <p><strong>E-mail:</strong> <a href="mailto:mia@fransk-brocante.dk">mia@fransk-brocante.dk</a>
+                        </p>
+                        <p><strong>Tlf Nr.:</strong> <a href="tel:+4521466040">21 46 60 40</a></p>
+                        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/fransk_brocante/"
+                                target="_blank" rel="noopener">fransk_brocante</a></p>
+                    </section>
 
-            <!-- Find vej -->
-            <section class="kontakt-blok">
-                <h2>Find vej</h2>
-                <p><strong>Åbningstider:</strong> Lørdag kl. 10 - 15</p>
-                <p>Besøg uden for åbningstiden efter aftale</p>
-                <p><strong>Adresse:</strong> Smallegade 28, 2000 Frederiksberg</p>
+                    <!-- Find vej -->
+                    <section class="kontakt-blok find-vej">
+                        <h2>Find vej</h2>
+                        <p><strong>Åbningstider:</strong> Lørdag kl. 10 - 15</p>
+                        <p>Besøg uden for åbningstiden efter aftale</p>
+                        <p><strong>Adresse:</strong> Smallegade 28, 2000 Frederiksberg</p>
+                    </section>
+                </div>
+
+                <!-- Google Maps-kort over butikken -->
+                <iframe class="kort"
+                    src="https://maps.google.com/maps?q=Smallegade%2028%2C%202000%20Frederiksberg&output=embed"
+                    title="Kort over Franske Brocante, Smallegade 28, 2000 Frederiksberg" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <!-- Henvisning til erhvervssiden (samme boks som på forsiden) -->
+            <section class="erhverv-boks">
+                <h2>Til erhverv</h2>
+                <p>Er du restauratør eller indretningsarkitekt? Vi hjælper gerne med at finde de rette franske fund
+                    til jeres restaurant, café eller projekt.</p>
+                <a href="erhverv.html" class="knap knap-moerk">Læs mere om erhverv</a>
             </section>
 
             <!-- Kontaktformular -->
             <section class="kontakt-blok skriv-til-os">
                 <h2>Skriv til os</h2>
+                <p class="skriv-intro">Skriv til os om produkter, reservationer, levering eller besøg i showroomet.
+                    Vi svarer typisk inden for 1-2 hverdage.</p>
 
                 <!-- Labels er skjult visuelt, men læses op af skærmlæsere -->
                 <form class="kontakt-form">
@@ -137,7 +159,9 @@
                 </form>
                 <p class="kontakt-tak" hidden>Tak for din besked! Vi vender tilbage hurtigst muligt.</p>
             </section>
+
         </div>
+
     </main>
 
     <footer>

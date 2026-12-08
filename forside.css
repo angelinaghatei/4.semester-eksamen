@@ -301,32 +301,6 @@
 }
 
 /* =========================================
-   TIL ERHVERV
-   ========================================= */
-.erhverv-boks {
-    max-width: 900px;
-    margin: 2rem auto 5rem;
-    padding: 3.5rem 3rem;
-    background-color: var(--boks);
-    border: 2px solid var(--tekst);
-    border-radius: 40px;
-    text-align: center;
-}
-
-.erhverv-boks h2 {
-    font-size: 2.3rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-}
-
-.erhverv-boks p {
-    max-width: 680px;
-    margin: 0 auto 1.2rem; /* sidste tal = afstand ned til knappen */
-    font-size: 1.2rem;
-    line-height: 1.5;
-}
-
-/* =========================================
    OM OS
    ========================================= */
 .om-os {
@@ -530,18 +504,6 @@
     max-width: 30rem;
 }
 
-.understreget-link {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--tekst-moerk);
-    text-decoration: underline;
-    text-underline-offset: 6px;
-}
-
-.understreget-link:hover {
-    text-decoration-thickness: 2px;
-}
-
 /* =========================================
    NYHEDSBREV
    ========================================= */
@@ -641,12 +603,6 @@
     .pil {
         width: 3rem;
         height: 3rem;
-    }
-
-    .erhverv-boks {
-        margin: 2rem 1.2rem 4rem;
-        padding: 2.5rem 1.5rem;
-        border-radius: 24px;
     }
 
     .om-os-top,
