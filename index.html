@@ -16,14 +16,14 @@
 
 <body>
 
-    <header>
-        <!-- Topbar med åbningstider -->
-        <p class="topbar">Åbningstider: Lørdage kl 10 - 15 &amp; efter aftale</p>
+    <!-- Topbar med åbningstider (ligger uden for header, så den ikke følger med ned) -->
+    <p class="topbar">Åbningstider: Lørdage kl 10 - 15 &amp; efter aftale</p>
 
+    <!-- Header med logo og menu - følger med når man scroller -->
+    <header>
         <!-- Logo -->
         <a href="index.html" class="logo">
-            <span class="logo-symbol">&#x269C;&#xFE0E;</span>
-            <span class="logo-tekst">Franske Brocante</span>
+            <img src="img/logo.webp" alt="Franske Brocante - til forsiden">
         </a>
 
         <!-- Navigation + ikoner -->
@@ -33,7 +33,7 @@
                     <li><a href="#">Produkter</a></li>
                     <li><a href="erhverv.html">Til erhverv</a></li>
                     <li><a href="kontakt.html">Kontakt</a></li>
-                    <li><a href="#">Om os</a></li>
+                    <li><a href="#om-os">Om os</a></li>
                 </ul>
             </nav>
 
@@ -121,6 +121,217 @@
                 <img src="img/kruk.webp" alt="Krukker">
                 <span class="knap">Indretning</span>
             </a>
+        </section>
+
+        <!-- Nyeste produkter (priser på 000 kr skal rettes) -->
+        <section class="produkt-sektion">
+            <h2>Nyeste produkter</h2>
+            <div class="produkt-slider">
+                <button class="pil pil-venstre" aria-label="Forrige produkter">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 3L6 12l10 9" />
+                    </svg>
+                </button>
+                <div class="produkt-liste">
+                    <a href="#" class="produkt-kort">
+                        <img src="img/champagenkoeler.webp" alt="Champagnekøler">
+                        <h3>Champagnekøler</h3>
+                        <p>2500 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/oesterstallerken.webp" alt="Østerstallerken">
+                        <h3>Østerstallerken</h3>
+                        <p>275 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/fad.webp" alt="Ravier">
+                        <h3>Ravier</h3>
+                        <p>250 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/sovsekande.webp" alt="Sovsekande">
+                        <h3>Sovsekande</h3>
+                        <p>100 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/tekande.webp" alt="Kaffekande">
+                        <h3>Kaffekande</h3>
+                        <p>700 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/isskaal.webp" alt="Isskål">
+                        <h3>Kop</h3>
+                        <p>100 kr</p>
+                    </a>
+                </div>
+                <button class="pil pil-hoejre" aria-label="Næste produkter">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 3l10 9-10 9" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Udvalgte favoritter (priser på 000 kr skal rettes) -->
+        <section class="produkt-sektion">
+            <h2>Udvalgte favoritter</h2>
+            <div class="produkt-slider">
+                <button class="pil pil-venstre" aria-label="Forrige produkter">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 3L6 12l10 9" />
+                    </svg>
+                </button>
+                <div class="produkt-liste">
+                    <a href="#" class="produkt-kort">
+                        <img src="img/muslingeskaal.webp" alt="Muslingeskål i sølv med låg">
+                        <h3>Muslingeskål</h3>
+                        <p>350 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/krukke.webp" alt="Gammel fransk lerkrukke">
+                        <h3>Lerkrukke</h3>
+                        <p>400 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/tallerken.webp" alt="Aspargestallerken fra Sarreguemines">
+                        <h3>Asparges tallerken</h3>
+                        <p>450 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/bestikholder.webp" alt="Bestikholder">
+                        <h3>Bestikholder</h3>
+                        <p>75 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/serviteur.webp" alt="Serviteur">
+                        <h3>Serviteur</h3>
+                        <p>350 kr</p>
+                    </a>
+                    <a href="#" class="produkt-kort">
+                        <img src="img/kop.webp" alt="Kopper">
+                        <h3>Viandox kop</h3>
+                        <p>225 kr</p>
+                    </a>
+                </div>
+                <button class="pil pil-hoejre" aria-label="Næste produkter">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 3l10 9-10 9" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Til erhverv -->
+        <section class="erhverv-boks">
+            <h2>Til erhverv - Franske fund til særlige rum</h2>
+            <p>Er du restauratør eller indretningsarkitekt? Hos Franske Brocante finder du unikke franske
+                vintagefund, der kan tilføje personlighed og karakter til restauranter, caféer og indretning.
+                Vi tilbyder også mulighed for besøg og bestilling til erhverv.</p>
+            <a href="erhverv.html" class="knap knap-moerk">Læs mere om erhverv</a>
+        </section>
+
+        <!-- Om os -->
+        <section class="om-os" id="om-os">
+            <div class="om-os-top">
+                <img src="img/par.webp" alt="par">
+
+                <div class="om-os-tekst">
+                    <h2>Velkommen til Franske Brocante</h2>
+                    <p>Vi er Mia og Casper, og vores kærlighed til fransk vintage har ført os til Frankrig, hvor vi
+                        går på jagt efter unikke fund med sjæl og historie.</p>
+                    <p>Vi håndplukker autentiske franske antikviteter og vintagefund fra elegante champagnekølere og
+                        isskåle til smukke fajanceskåle og gamle terracottakrukker.</p>
+                    <p>Hvert fund er udvalgt for sin charme, patina og kvalitet. Vi elsker at dele vores særlige
+                        fund med jer.</p>
+                </div>
+            </div>
+
+            <div class="om-os-info">
+                <div>
+                    <h3>Besøg vores showroom</h3>
+                    <p>Lad dig inspirere i vores butik</p>
+                    <p class="fed">Smallegade 28, 2000 Frederiksberg<br>
+                        Lørdag kl. 10.00–15.00 &amp; efter aftale.</p>
+                </div>
+                <div>
+                    <h3>Kontakt os</h3>
+                    <p>Har du spørgsmål eller leder du efter noget særligt? Du er altid velkommen til at kontakte os.
+                    </p>
+                    <p class="fed">E-mail: <a href="mailto:mia@fransk-brocante.dk">mia@fransk-brocante.dk</a><br>
+                        Tlf.: <a href="tel:+4521466040">21 46 60 40</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anmeldelser -->
+        <section class="anmeldelser" aria-label="Anmeldelser">
+            <button class="anm-pil anm-forrige" aria-label="Forrige anmeldelse">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 3L6 12l10 9" />
+                </svg>
+            </button>
+
+            <div class="anm-liste">
+                <figure class="anmeldelse aktiv">
+                    <blockquote>“Lækre produkter og god service”</blockquote>
+                    <figcaption>- Marianne S</figcaption>
+                </figure>
+                <figure class="anmeldelse">
+                    <blockquote>“Fantastisk butik med de flotteste franske skatte og utrolig søde ejere”</blockquote>
+                    <figcaption>- Lotte H</figcaption>
+                </figure>
+                <figure class="anmeldelse">
+                    <blockquote>“Skønt udvalg, god hjælp online og fantastisk kundeservice”</blockquote>
+                    <figcaption>- Malene L</figcaption>
+                </figure>
+            </div>
+
+            <button class="anm-pil anm-naeste" aria-label="Næste anmeldelse">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 3l10 9-10 9" />
+                </svg>
+            </button>
+
+            <!-- Prikkerne bygges af js.js -->
+            <div class="anm-prikker"></div>
+        </section>
+
+        <!-- Lad dig inspirere -->
+        <section class="inspiration">
+            <h2>Lad dig inspirere</h2>
+            <p class="inspiration-intro">Gå på opdagelse i vores univers af franske vintagefund, inspiration og
+                historier</p>
+
+            <div class="inspiration-kort">
+                <article>
+                    <img src="img/musling.webp" alt="Musling">
+                    <h3>Læs vores blog</h3>
+                    <p>Find inspiration i vores blog og guides om vores vintagefund.</p>
+                    <a href="#" class="understreget-link">Besøg vores blog</a>
+                </article>
+                <article>
+                    <img src="img/insta.webp" alt="Instagram">
+                    <h3>Følg os på Instagram</h3>
+                    <p>Følg med i vores nyeste fund fra Frankrig og få inspiration</p>
+                    <a href="https://www.instagram.com/fransk_brocante/" class="understreget-link" target="_blank"
+                        rel="noopener">Besøg
+                        vores instagram profil</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- Nyhedsbrev -->
+        <section class="nyhedsbrev">
+            <h2>Tilmeld dig vores nyhedsbrev</h2>
+            <p>Vær blandt de første til at opdage de nye fund fra Frankrig, og få inspiration til hjemmet</p>
+
+            <form class="nyhedsbrev-form">
+                <!-- Label er skjult visuelt, men læses op af skærmlæsere -->
+                <label for="nyhedsbrev-email" class="skjult">E-mail</label>
+                <input type="email" id="nyhedsbrev-email" name="email" placeholder="E-Mail" required>
+                <button type="submit">Tilmeld</button>
+            </form>
+            <p class="nyhedsbrev-tak" hidden>Tak for din tilmelding!</p>
         </section>
     </main>
 

@@ -48,3 +48,111 @@ function startTimer() {
         visSlide(naeste);
     }, 5000);
 }
+
+
+// =========================================
+// PRODUKT-SLIDERE
+// Pilene scroller rækken ét kort ad gangen.
+// Virker for alle .produkt-slider på siden.
+// =========================================
+
+const produktSlidere = document.querySelectorAll(".produkt-slider");
+
+produktSlidere.forEach(function (slider) {
+    const liste = slider.querySelector(".produkt-liste");
+    const venstre = slider.querySelector(".pil-venstre");
+    const hoejre = slider.querySelector(".pil-hoejre");
+
+    // Hvor langt der skal scrolles: bredden af ét kort + mellemrummet
+    function kortBredde() {
+        const kort = liste.querySelector(".produkt-kort");
+        const mellemrum = parseFloat(getComputedStyle(liste).gap);
+        return kort.offsetWidth + mellemrum;
+    }
+
+    venstre.addEventListener("click", function () {
+        liste.scrollBy({ left: -kortBredde() });
+    });
+
+    hoejre.addEventListener("click", function () {
+        liste.scrollBy({ left: kortBredde() });
+    });
+});
+
+
+// =========================================
+// ANMELDELSER
+// Viser én anmeldelse ad gangen. Pile og prikker skifter anmeldelse.
+// =========================================
+
+const anmeldelser = document.querySelectorAll(".anmeldelse");
+const anmPrikContainer = document.querySelector(".anm-prikker");
+let aktivAnmeldelse = 0;
+
+if (anmeldelser.length > 0) {
+    // Lav en prik for hver anmeldelse
+    anmeldelser.forEach(function (anmeldelse, index) {
+        const prik = document.createElement("button");
+        prik.classList.add("anm-prik");
+        prik.setAttribute("aria-label", "Vis anmeldelse " + (index + 1));
+        prik.addEventListener("click", function () {
+            visAnmeldelse(index);
+        });
+        anmPrikContainer.appendChild(prik);
+    });
+
+    document.querySelector(".anm-forrige").addEventListener("click", function () {
+        // + anmeldelser.length sørger for, at vi hopper til den sidste, når vi er ved den første
+        visAnmeldelse((aktivAnmeldelse - 1 + anmeldelser.length) % anmeldelser.length);
+    });
+
+    document.querySelector(".anm-naeste").addEventListener("click", function () {
+        visAnmeldelse((aktivAnmeldelse + 1) % anmeldelser.length);
+    });
+
+    visAnmeldelse(0);
+}
+
+function visAnmeldelse(index) {
+    const prikker = document.querySelectorAll(".anm-prik");
+
+    anmeldelser[aktivAnmeldelse].classList.remove("aktiv");
+    prikker[aktivAnmeldelse].classList.remove("aktiv");
+
+    aktivAnmeldelse = index;
+
+    anmeldelser[aktivAnmeldelse].classList.add("aktiv");
+    prikker[aktivAnmeldelse].classList.add("aktiv");
+}
+
+
+// =========================================
+// NYHEDSBREV
+// Siden har ingen server, så vi viser bare en tak-besked i stedet for at sende formularen.
+// =========================================
+
+const nyhedsbrevForm = document.querySelector(".nyhedsbrev-form");
+
+if (nyhedsbrevForm) {
+    nyhedsbrevForm.addEventListener("submit", function (event) {
+        event.preventDefault(); // stop siden i at genindlæse
+
+        nyhedsbrevForm.hidden = true;
+        document.querySelector(".nyhedsbrev-tak").hidden = false;
+    });
+}
+
+
+// =========================================
+// TOMME LINKS
+// Links med href="#" (sider der ikke findes endnu) skal ikke gøre noget,
+// når man klikker. Ellers hopper siden op til toppen.
+// =========================================
+
+const tommeLinks = document.querySelectorAll('a[href="#"]');
+
+tommeLinks.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+    });
+});
