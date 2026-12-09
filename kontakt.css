@@ -136,6 +136,7 @@
     max-width: 620px; /* mindre boks end på forsiden */
     margin: 4rem auto 0;
     padding: 2.2rem 2rem;
+    border-radius: 10px; /* samme let afrundede hjørner som infoboksen på erhverv-siden */
 }
 
 .kontakt-indhold .erhverv-boks h2 {

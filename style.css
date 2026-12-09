@@ -732,8 +732,10 @@ footer ul {
         font-size: 2.8rem;
     }
 
+    /* Ingen maks-bredde på desktop, så bannerteksterne kan stå på én linje */
     .side-banner p {
         font-size: 1.15rem;
+        max-width: none;
     }
 
     /* ---------- Erhverv-boks ---------- */

@@ -108,8 +108,10 @@
         padding: 4.5rem 1.2rem 5rem;
     }
 
+    /* Skriften skalerer med skærmen, så "Unikke fund til din virksomhed"
+       altid kan stå på én linje ved siden af billedet */
     .erhverv-indhold h2 {
-        font-size: 2.1rem;
+        font-size: clamp(1.55rem, 3.1vw, 2rem);
     }
 
     .erhverv-indhold p {
