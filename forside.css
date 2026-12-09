@@ -1,4 +1,5 @@
-/* FORSIDE - kun styles til index.html (bruges sammen med style.css) */
+/* FORSIDE - kun styles til index.html (bruges sammen med style.css)
+   Mobil først: grundreglerne er til mobil, desktop lægges ovenpå i bunden (min-width: 801px) */
 
 /* =========================================
    HERO / SLIDER
@@ -163,7 +164,7 @@
    ========================================= */
 .kategorier {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* alle fire på én række */
+    grid-template-columns: 1fr 1fr; /* to og to på mobil */
     gap: 1.2rem;
     padding: 1.2rem 1.2rem 4rem; /* top - sider - bund */
 }
@@ -201,6 +202,8 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
 }
 
 /* =========================================
@@ -212,7 +215,7 @@
 
 .produkt-sektion h2 {
     text-align: center;
-    font-size: 2.6rem;
+    font-size: 1.7rem;
     font-weight: 500;
     margin-bottom: 2rem;
 }
@@ -228,7 +231,7 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 0 1.2rem;
+    padding: 2px 1.2rem 4px; /* lidt luft i top og bund, så kortenes kant ikke bliver skåret af */
     scrollbar-width: none; /* skjul scrollbar (Firefox) */
 }
 
@@ -237,7 +240,7 @@
 }
 
 .produkt-kort {
-    flex: 0 0 300px; /* hvert kort er 300px bredt og krymper ikke */
+    flex: 0 0 220px; /* hvert kort er 220px bredt og krymper ikke */
     scroll-snap-align: start;
     background-color: var(--kort);
     border: 1px solid var(--kort-kant);
@@ -293,8 +296,8 @@
     top: 40%;
     transform: translateY(-50%);
     z-index: 1;
-    width: 4rem;
-    height: 4rem;
+    width: 3rem;
+    height: 3rem;
     border: none;
     border-radius: 50%;
     background-color: var(--tekst);
@@ -335,21 +338,29 @@
     scroll-margin-top: 200px; /* så overskriften ikke gemmer sig under den faste header, når man klikker "Om os" */
 }
 
-/* Billede til venstre, tekst til højre */
+/* Billede over tekst på mobil */
 .om-os-top {
     display: grid;
-    grid-template-columns: 2fr 3fr; /* billedet fylder 2 dele, teksten 3 dele */
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
     align-items: center;
 }
 
+/* Mindre billede i Om os - centreret */
 .om-os-top img {
+    width: 75%; /* ret procenten for at gøre billedet større/mindre på mobil */
     height: auto;
     aspect-ratio: 4 / 5;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.om-os-tekst {
+    text-align: center;
 }
 
 .om-os-tekst h2 {
-    font-size: 1.9rem; /* størrelse på "Velkommen til Franske Brocante" */
+    font-size: 1.7rem; /* størrelse på "Velkommen til Franske Brocante" */
     font-weight: 700;
     margin-bottom: 1.5rem;
 }
@@ -360,11 +371,11 @@
     margin-bottom: 1rem;
 }
 
-/* Showroom og kontakt side om side */
+/* Showroom og kontakt under hinanden på mobil */
 .om-os-info {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
     margin-top: 3.5rem;
     padding-top: 3rem;
     border-top: 1px solid var(--kort-kant);
@@ -401,7 +412,7 @@
     background-color: var(--anm-baggrund);
     border-top: 2px solid var(--logo);
     border-bottom: 2px solid var(--logo);
-    padding: 2.5rem 7rem 1.8rem;
+    padding: 2rem 3.5rem 1.5rem;
     margin-bottom: 4rem;
     text-align: center;
 }
@@ -425,7 +436,7 @@
 
 .anmeldelse blockquote {
     font-family: var(--font-underoverskrift);
-    font-size: 2rem;
+    font-size: 1.4rem;
     font-weight: 700;
     margin-bottom: 0.6rem;
 }
@@ -445,19 +456,19 @@
 }
 
 .anm-pil svg {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 2.2rem;
+    height: 2.2rem;
     fill: none;
     stroke: var(--tekst);
     stroke-width: 1;
 }
 
 .anm-forrige {
-    left: 3rem;
+    left: 0.5rem;
 }
 
 .anm-naeste {
-    right: 3rem;
+    right: 0.5rem;
 }
 
 .anm-prikker {
@@ -491,7 +502,7 @@
 
 .inspiration h2 {
     text-align: center;
-    font-size: 2.6rem;
+    font-size: 1.7rem;
     font-weight: 700;
 }
 
@@ -503,10 +514,18 @@
 
 .inspiration-kort {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 3rem;
     max-width: 800px; /* ret tallet for at gøre billederne større/mindre */
     margin: 0 auto;
+}
+
+/* Hele kortet (billede, tekst og link) gøres smallere og centreres,
+   så teksten starter samme sted som billedet */
+.inspiration-kort article {
+    width: 75%; /* ret procenten for at gøre kortene større/mindre på mobil */
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .inspiration-kort img {
@@ -534,8 +553,8 @@
    ========================================= */
 .nyhedsbrev {
     max-width: 840px;
-    margin: 0 auto 5rem;
-    padding: 2.5rem 2rem 3rem;
+    margin: 0 1.2rem 4rem;
+    padding: 2rem 1.2rem;
     background-color: var(--anm-baggrund);
     border: 4px solid var(--tekst);
     text-align: center;
@@ -543,19 +562,22 @@
 
 .nyhedsbrev h2 {
     font-family: var(--font-tekst);
-    font-size: 1.8rem;
+    font-size: 1.7rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
 }
 
 .nyhedsbrev p {
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     max-width: 700px;
     margin: 0 auto;
 }
 
+/* Felt og knap under hinanden på mobil */
 .nyhedsbrev-form {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 0.8rem;
     margin-top: 2.5rem;
@@ -563,8 +585,9 @@
 
 .nyhedsbrev-form input,
 .nyhedsbrev-form button {
+    width: 100%;
     font-family: var(--font-tekst);
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     color: var(--tekst);
     background-color: transparent;
     border: 4px solid var(--tekst);
@@ -572,7 +595,6 @@
 }
 
 .nyhedsbrev-form input {
-    width: 22rem;
     max-width: 100%;
     font-weight: 300;
 }
@@ -608,105 +630,121 @@
 }
 
 /* =========================================
-   MOBIL
+   DESKTOP (fra 801px)
    ========================================= */
-@media (max-width: 800px) {
-    /* På mobil: to og to */
+@media (min-width: 801px) {
+    /* Alle fire kategorier på én række */
     .kategorier {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .kategori .knap {
-        font-size: 1rem;
-        padding: 0.5rem 1rem;
+        font-size: 1.5rem;
+        padding: 0.8rem 2.2rem;
+    }
+
+    .produkt-sektion h2 {
+        font-size: 2.6rem;
     }
 
     .produkt-kort {
-        flex-basis: 220px;
+        flex-basis: 300px;
     }
 
     .pil {
-        width: 3rem;
-        height: 3rem;
+        width: 4rem;
+        height: 4rem;
     }
 
-    .om-os-top,
-    .om-os-info {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
-    .om-os-tekst {
-        text-align: center;
-    }
-
-    .anmeldelser {
-        padding: 2rem 3.5rem 1.5rem;
-    }
-
-    .anmeldelse blockquote {
-        font-size: 1.4rem;
-    }
-
-    .anm-forrige {
-        left: 0.5rem;
-    }
-
-    .anm-naeste {
-        right: 0.5rem;
-    }
-
-    .anm-pil svg {
-        width: 2.2rem;
-        height: 2.2rem;
-    }
-
-    .inspiration-kort {
-        grid-template-columns: 1fr;
+    /* Om os: billede til venstre, tekst til højre */
+    .om-os-top {
+        grid-template-columns: 2fr 3fr; /* billedet fylder 2 dele, teksten 3 dele */
         gap: 3rem;
     }
 
+    .om-os-top img {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .om-os-tekst {
+        text-align: start;
+    }
+
+    .om-os-tekst h2 {
+        font-size: 1.9rem;
+    }
+
+    /* Showroom og kontakt side om side */
+    .om-os-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    .anmeldelser {
+        padding: 2.5rem 7rem 1.8rem;
+    }
+
+    .anmeldelse blockquote {
+        font-size: 2rem;
+    }
+
+    .anm-forrige {
+        left: 3rem;
+    }
+
+    .anm-naeste {
+        right: 3rem;
+    }
+
+    .anm-pil svg {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .inspiration h2 {
+        font-size: 2.6rem;
+    }
+
+    /* Blog og Instagram side om side */
+    .inspiration-kort {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .inspiration-kort article {
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
     .nyhedsbrev {
-        margin: 0 1.2rem 4rem;
-        padding: 2rem 1.2rem;
+        margin: 0 auto 5rem;
+        padding: 2.5rem 2rem 3rem;
+    }
+
+    .nyhedsbrev h2 {
+        font-size: 1.8rem;
     }
 
     .nyhedsbrev p {
-        font-size: 1.1rem;
+        font-size: 1.4rem;
     }
 
+    /* Felt og knap ved siden af hinanden */
     .nyhedsbrev-form {
-        flex-direction: column;
-        align-items: center;
+        flex-direction: row;
+        align-items: normal;
     }
 
     .nyhedsbrev-form input,
     .nyhedsbrev-form button {
-        font-size: 1.1rem;
-        width: 100%;
+        width: auto;
+        font-size: 1.4rem;
     }
 
-    /* Mindre billede i Om os - centreret */
-    .om-os-top img {
-        width: 75%; /* ret procenten for at gøre billedet større/mindre på mobil */
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    /* Lad dig inspirere: hele kortet (billede, tekst og link) gøres smallere og centreres,
-       så teksten starter samme sted som billedet */
-    .inspiration-kort article {
-        width: 75%; /* ret procenten for at gøre kortene større/mindre på mobil */
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    /* Alle underoverskrifter (sektionsoverskrifter) har samme størrelse på mobil */
-    .produkt-sektion h2,
-    .erhverv-boks h2,
-    .om-os-tekst h2,
-    .inspiration h2,
-    .nyhedsbrev h2 {
-        font-size: 1.7rem;
+    .nyhedsbrev-form input {
+        width: 22rem;
     }
 }

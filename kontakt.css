@@ -1,4 +1,5 @@
-/* KONTAKT - kun styles til kontakt.html (bruges sammen med style.css) */
+/* KONTAKT - kun styles til kontakt.html (bruges sammen med style.css)
+   Mobil først: grundreglerne er til mobil, desktop lægges ovenpå i bunden */
 
 /* =========================================
    KONTAKT
@@ -18,7 +19,7 @@
 }
 
 .kontakt-blok h2 {
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 500;
     margin-bottom: 1rem;
 }
@@ -37,10 +38,10 @@
     text-underline-offset: 3px;
 }
 
-/* Formular: to felter pr. række, beskedfeltet fylder hele bredden */
+/* Formular: ét felt pr. række på mobil */
 .kontakt-form {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 0.6rem;
 }
 
@@ -100,14 +101,12 @@
     outline-offset: 2px;
 }
 
-/* Tekst til venstre, kort til højre.
-   Kortet står nederst (align-self: end), så bunden flugter med adresselinjen,
-   og afstanden mellem Kontaktoplysninger og Find vej er som normalt */
+/* Kortet står under teksten på mobil */
 .kontakt-info-grid {
     display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start; /* kolonnerne står tæt sammen i venstre side */
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    justify-content: start;
+    gap: 1.5rem;
 }
 
 .kontakt-info-grid .kort {
@@ -153,20 +152,22 @@
 }
 
 /* =========================================
-   MOBIL
+   DESKTOP (fra 801px)
    ========================================= */
-@media (max-width: 800px) {
+@media (min-width: 801px) {
     .kontakt-blok h2 {
-        font-size: 1.7rem;
+        font-size: 2rem;
     }
 
+    /* To felter pr. række, beskedfeltet fylder hele bredden */
     .kontakt-form {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 
-    /* På mobil: kortet under teksten */
+    /* Tekst til venstre, kort til højre.
+       Kortet står nederst (align-self: end), så bunden flugter med adresselinjen */
     .kontakt-info-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+        grid-template-columns: auto auto;
+        gap: 3rem; /* kolonnerne står tæt sammen i venstre side (justify-content: start) */
     }
 }
