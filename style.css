@@ -167,6 +167,79 @@ header {
     text-underline-offset: 6px;
 }
 
+/* ---------- Undermenuer (dropdown) på desktop ----------
+   Vises når man holder musen over menupunktet, og når man tabber
+   ind i det med tastaturet (:focus-within) */
+.har-undermenu {
+    position: relative;
+}
+
+.undermenu {
+    position: absolute;
+    top: calc(100% + 1.6rem); /* starter lige under headeren (samme som nav-wrapperens bundpadding) */
+    left: 0;
+    z-index: 20;
+    padding: 1.6rem 1.8rem 2rem;
+    background-color: var(--menu-baggrund);
+    border: 2px solid var(--menu-kant);
+    font-size: 1.05rem;
+    font-weight: 400;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden; /* skjulte links kan ikke fokuseres med tab */
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+/* Usynlig "bro" over mellemrummet, så menuen ikke lukker,
+   når musen bevæger sig fra menupunktet ned til undermenuen */
+.undermenu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 1.6rem;
+}
+
+/* Produkter: fire kolonner, starter ud for "Produkter" */
+.undermenu-bred .undermenu {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 3rem;
+}
+
+.har-undermenu:hover .undermenu,
+.har-undermenu:focus-within .undermenu {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menupunktet forbliver understreget, mens undermenuen er åben */
+.har-undermenu:hover > a {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.undermenu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.undermenu-titel {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.9rem;
+}
+
+.undermenu a:hover,
+.undermenu a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .ikoner {
     position: absolute;
     right: 2rem;
@@ -423,6 +496,11 @@ footer ul {
         gap: 1.6rem;
         font-size: 1.6rem;
         font-weight: 600;
+    }
+
+    /* Undermenuerne er kun til desktop */
+    .undermenu {
+        display: none;
     }
 
     .luk-menu {
