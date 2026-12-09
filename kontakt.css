@@ -160,9 +160,27 @@
         font-size: 2rem;
     }
 
+    /* Mindre knap i erhvervsboksen, så den passer til den mindre boks */
+    .kontakt-indhold .erhverv-boks .knap {
+        font-size: 1rem;
+        padding: 0.6rem 1.6rem;
+    }
+
     /* To felter pr. række, beskedfeltet fylder hele bredden */
     .kontakt-form {
         grid-template-columns: 1fr 1fr;
+    }
+
+    /* På desktop står Emne til venstre og Telefon til højre i anden række
+       (i HTML'en kommer Telefon før Emne, så rækkefølgen er rigtig på mobil) */
+    .kontakt-form #emne {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .kontakt-form #telefon {
+        grid-column: 2;
+        grid-row: 2;
     }
 
     /* Tekst til venstre, kort til højre.

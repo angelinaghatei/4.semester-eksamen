@@ -348,7 +348,7 @@
 
 /* Mindre billede i Om os - centreret */
 .om-os-top img {
-    width: 75%; /* ret procenten for at gøre billedet større/mindre på mobil */
+    width: 60%; /* ret procenten for at gøre billedet større/mindre på mobil */
     height: auto;
     aspect-ratio: 4 / 5;
     margin-left: auto;
