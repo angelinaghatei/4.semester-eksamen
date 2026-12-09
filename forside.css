@@ -252,6 +252,31 @@
     margin-bottom: 1rem;
 }
 
+/* Kort med to billeder: det andet ligger oven på det første og er usynligt */
+.produkt-billede {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.produkt-billede img {
+    margin-bottom: 0;
+}
+
+.hover-billede {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Kun på enheder med mus - på mobil findes hover ikke */
+@media (hover: hover) {
+    .produkt-kort:hover .hover-billede,
+    .produkt-kort:focus-visible .hover-billede {
+        opacity: 1;
+    }
+}
+
 .produkt-kort h3 {
     font-family: var(--font-tekst);
     font-size: 1.1rem;
