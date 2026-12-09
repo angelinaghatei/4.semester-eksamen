@@ -29,12 +29,12 @@
                     <path d="M2 5h20M2 12h20M2 19h20" />
                 </svg>
             </button>
-            <a href="#" class="ikon" aria-label="Søg">
+            <button class="ikon soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
                 <svg viewBox="0 0 24 24">
                     <circle cx="10" cy="10" r="7" />
                     <path d="M15 15l7 6" />
                 </svg>
-            </a>
+            </button>
         </div>
 
         <!-- Logo -->
@@ -55,6 +55,10 @@
                     <!-- Produkter: stor undermenu, vises ved hover/fokus (kun desktop) -->
                     <li class="har-undermenu undermenu-bred">
                         <a href="#">Produkter</a>
+                        <!-- Kun på mobil: folder undermenuen ud -->
+                        <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Produkter">
+                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                        </button>
                         <div class="undermenu">
                         <div>
                             <a href="#" class="undermenu-titel">Bordet</a>
@@ -109,6 +113,10 @@
                     <!-- Om os: lille undermenu -->
                     <li class="har-undermenu">
                         <a href="index.html#om-os">Om os</a>
+                        <!-- Kun på mobil: folder undermenuen ud -->
+                        <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Om os">
+                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                        </button>
                         <div class="undermenu">
                             <ul>
                                 <li><a href="index.html#om-os">Om Franske Brocante</a></li>
@@ -137,14 +145,25 @@
                     </svg>
                 </a>
                 <!-- Søg her vises kun på desktop - på mobil ligger den ved burgeren -->
-                <a href="#" class="ikon-soeg-desktop" aria-label="Søg">
+                <button class="ikon-soeg-desktop soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
                     <svg viewBox="0 0 24 24">
                         <circle cx="10" cy="10" r="7" />
                         <path d="M15 15l7 6" />
                     </svg>
-                </a>
+                </button>
             </div>
         </div>
+        <!-- Søgefelt: skjult, indtil man klikker på søgeikonet (js.js) -->
+        <form class="soegefelt" id="soegefelt" role="search" hidden>
+            <label for="soeg-input" class="skjult">Søg efter produkt</label>
+            <input type="search" id="soeg-input" name="soeg" placeholder="Søg efter produkt...">
+            <button type="submit" aria-label="Søg">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="M15 15l7 6" />
+                </svg>
+            </button>
+        </form>
     </header>
 
     <main>

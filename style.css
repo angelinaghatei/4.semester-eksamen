@@ -120,6 +120,7 @@ header {
     top: 0;
     z-index: 10; /* ligger over hero og produkter */
     background-color: var(--baggrund);
+    display: flow-root; /* holder søgefeltets bundmargin inde i headeren, så baggrunden dækker den */
 }
 
 .topbar {
@@ -256,18 +257,82 @@ header {
     stroke-width: 1.5;
 }
 
-/* Burger, mobil-søg og luk-knap vises kun på mobil */
+/* Burger, mobil-søg, luk-knap og undermenu-pile vises kun på mobil */
 .mobil-venstre,
-.luk-menu {
+.luk-menu,
+.undermenu-knap {
     display: none;
 }
 
 .burger,
-.luk-menu {
+.luk-menu,
+.soeg-knap,
+.undermenu-knap {
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
+}
+
+.soeg-knap {
+    display: flex;
+}
+
+/* ---------- Søgefelt under headeren ---------- */
+.soegefelt {
+    display: flex;
+    align-items: center;
+    max-width: 560px;
+    margin: 0 auto 1.4rem;
+    background-color: var(--kort);
+    border: 2px solid var(--tekst);
+    border-radius: 8px;
+}
+
+/* hidden-attributten skal vinde over display: flex */
+.soegefelt[hidden] {
+    display: none;
+}
+
+.soegefelt input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    background: none;
+    border: none;
+    font-family: var(--font-tekst);
+    font-size: 1.15rem;
+    color: var(--tekst-moerk);
+}
+
+.soegefelt input::placeholder {
+    color: var(--tekst);
+}
+
+/* Fjern browserens eget "x" i søgefeltet, så designet ikke ændres */
+.soegefelt input::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+.soegefelt button {
+    display: flex;
+    padding: 0.4rem 1.2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.soegefelt svg {
+    width: 2.2rem;
+    height: 2.2rem;
+    fill: none;
+    stroke: var(--tekst);
+    stroke-width: 1.3;
+}
+
+/* Ingen ekstra fokusramme - feltets egen kant viser, hvor man skriver */
+.soegefelt input:focus {
+    outline: none;
 }
 
 /* =========================================
@@ -469,6 +534,22 @@ footer ul {
         display: none;
     }
 
+    /* Søgefeltet fylder hele bredden under logo og ikoner */
+    .soegefelt {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin: 0.4rem 0 1rem;
+    }
+
+    .soegefelt input {
+        font-size: 1rem;
+    }
+
+    .soegefelt svg {
+        width: 1.8rem;
+        height: 1.8rem;
+    }
+
     /* ---------- Burgermenu ----------
        Menuen ligger skjult uden for skærmen til venstre og glider ind,
        når den får klassen "aaben" (sættes af js.js) */
@@ -498,9 +579,83 @@ footer ul {
         font-weight: 600;
     }
 
-    /* Undermenuerne er kun til desktop */
-    .undermenu {
+    /* Menuen kan blive høj, når en undermenu er foldet ud - så kan den scrolle */
+    .hovedmenu {
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+
+    /* ---------- Undermenuer på mobil ----------
+       Foldes ud under menupunktet, når man trykker på pilen (js.js) */
+    .har-undermenu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .undermenu-knap {
+        display: flex;
+    }
+
+    .undermenu-knap svg {
+        width: 1.8rem;
+        height: 1.8rem;
+        fill: none;
+        stroke: var(--tekst);
+        stroke-width: 1.5;
+        transition: transform 0.2s ease;
+    }
+
+    /* Pilen vender op, når undermenuen er åben */
+    .har-undermenu.aaben .undermenu-knap svg {
+        transform: rotate(180deg);
+    }
+
+    .undermenu,
+    .undermenu-bred .undermenu {
         display: none;
+        position: static;
+        width: 100%;
+        padding: 0.9rem 0 0.2rem 1rem;
+        background: none;
+        border: none;
+        border-left: 2px solid var(--menu-kant);
+        margin-top: 0.8rem;
+        font-size: 1.15rem;
+        white-space: normal;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .har-undermenu.aaben .undermenu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .undermenu::before {
+        display: none;
+    }
+
+    .undermenu ul {
+        gap: 0.8rem;
+    }
+
+    /* Under Produkter vises kun de fire kategorier - ellers bliver menuen alt for lang */
+    .undermenu-bred .undermenu ul {
+        display: none;
+    }
+
+    .undermenu-titel {
+        font-size: 1.15rem;
+        font-weight: 400;
+        margin-bottom: 0;
+    }
+
+    /* Ingen hover-understregning på touch */
+    .har-undermenu:hover > a {
+        text-decoration: none;
     }
 
     .luk-menu {

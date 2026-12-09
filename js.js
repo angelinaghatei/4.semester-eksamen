@@ -52,8 +52,6 @@ function startTimer() {
 
 // =========================================
 // PRODUKT-SLIDERE
-// Pilene scroller rækken ét kort ad gangen.
-// Virker for alle .produkt-slider på siden.
 // =========================================
 
 const produktSlidere = document.querySelectorAll(".produkt-slider");
@@ -128,7 +126,6 @@ function visAnmeldelse(index) {
 
 // =========================================
 // NYHEDSBREV
-// Siden har ingen server, så vi viser bare en tak-besked i stedet for at sende formularen.
 // =========================================
 
 const nyhedsbrevForm = document.querySelector(".nyhedsbrev-form");
@@ -160,8 +157,6 @@ tommeLinks.forEach(function (link) {
 
 // =========================================
 // BURGERMENU (mobil)
-// Burgeren åbner menuen, X'et lukker den.
-// Menuen lukker også, når man klikker på et link eller trykker Escape.
 // =========================================
 
 const burger = document.querySelector(".burger");
@@ -188,6 +183,15 @@ if (burger) {
         link.addEventListener("click", lukMenuen);
     });
 
+    // Pilene ved Produkter og Om os folder undermenuen ud/ind (kun synlige på mobil)
+    document.querySelectorAll(".undermenu-knap").forEach(function (knap) {
+        knap.addEventListener("click", function () {
+            const punkt = knap.closest(".har-undermenu");
+            const aaben = punkt.classList.toggle("aaben");
+            knap.setAttribute("aria-expanded", aaben ? "true" : "false");
+        });
+    });
+
     // Luk med Escape-tasten
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && hovedmenu.classList.contains("aaben")) {
@@ -200,7 +204,6 @@ if (burger) {
 
 // =========================================
 // KONTAKTFORMULAR
-// Ligesom nyhedsbrevet: ingen server, så vi viser en tak-besked.
 // =========================================
 
 const kontaktForm = document.querySelector(".kontakt-form");
@@ -211,5 +214,45 @@ if (kontaktForm) {
 
         kontaktForm.hidden = true;
         document.querySelector(".kontakt-tak").hidden = false;
+    });
+}
+
+
+// =========================================
+// SØGEFELT
+// =========================================
+
+const soegefelt = document.querySelector(".soegefelt");
+const soegKnapper = document.querySelectorAll(".soeg-knap");
+let sidsteSoegKnap = null; // så fokus kan sendes tilbage til den knap, man kom fra
+
+function visSoegefelt(aaben) {
+    soegefelt.hidden = !aaben;
+    soegKnapper.forEach(function (knap) {
+        knap.setAttribute("aria-expanded", aaben ? "true" : "false");
+    });
+    if (aaben) {
+        soegefelt.querySelector("input").focus(); // man kan skrive med det samme
+    }
+}
+
+if (soegefelt) {
+    soegKnapper.forEach(function (knap) {
+        knap.addEventListener("click", function () {
+            sidsteSoegKnap = knap;
+            visSoegefelt(soegefelt.hidden); // skjult -> åbn, åben -> luk
+        });
+    });
+
+    // Luk med Escape og send fokus tilbage til søgeikonet
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !soegefelt.hidden) {
+            visSoegefelt(false);
+            if (sidsteSoegKnap) sidsteSoegKnap.focus();
+        }
+    });
+
+    soegefelt.addEventListener("submit", function (event) {
+        event.preventDefault();
     });
 }

@@ -29,12 +29,12 @@
                     <path d="M2 5h20M2 12h20M2 19h20" />
                 </svg>
             </button>
-            <a href="#" class="ikon" aria-label="Søg">
+            <button class="ikon soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
                 <svg viewBox="0 0 24 24">
                     <circle cx="10" cy="10" r="7" />
                     <path d="M15 15l7 6" />
                 </svg>
-            </a>
+            </button>
         </div>
 
         <!-- Logo -->
@@ -55,6 +55,10 @@
                     <!-- Produkter: stor undermenu, vises ved hover/fokus (kun desktop) -->
                     <li class="har-undermenu undermenu-bred">
                         <a href="#">Produkter</a>
+                        <!-- Kun på mobil: folder undermenuen ud -->
+                        <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Produkter">
+                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                        </button>
                         <div class="undermenu">
                             <div>
                                 <a href="#" class="undermenu-titel">Bordet</a>
@@ -109,6 +113,10 @@
                     <!-- Om os: lille undermenu -->
                     <li class="har-undermenu">
                         <a href="#om-os">Om os</a>
+                        <!-- Kun på mobil: folder undermenuen ud -->
+                        <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Om os">
+                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                        </button>
                         <div class="undermenu">
                             <ul>
                                 <li><a href="#om-os">Om Franske Brocante</a></li>
@@ -137,14 +145,25 @@
                     </svg>
                 </a>
                 <!-- Søg her vises kun på desktop - på mobil ligger den ved burgeren -->
-                <a href="#" class="ikon-soeg-desktop" aria-label="Søg">
+                <button class="ikon-soeg-desktop soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
                     <svg viewBox="0 0 24 24">
                         <circle cx="10" cy="10" r="7" />
                         <path d="M15 15l7 6" />
                     </svg>
-                </a>
+                </button>
             </div>
         </div>
+        <!-- Søgefelt: skjult, indtil man klikker på søgeikonet (js.js) -->
+        <form class="soegefelt" id="soegefelt" role="search" hidden>
+            <label for="soeg-input" class="skjult">Søg efter produkt</label>
+            <input type="search" id="soeg-input" name="soeg" placeholder="Søg efter produkt...">
+            <button type="submit" aria-label="Søg">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="10" cy="10" r="7" />
+                    <path d="M15 15l7 6" />
+                </svg>
+            </button>
+        </form>
     </header>
 
     <main>
@@ -210,7 +229,7 @@
             </a>
         </section>
 
-        <!-- Nyeste produkter (priser på 000 kr skal rettes) -->
+        <!-- Nyeste produkter -->
         <section class="produkt-sektion">
             <h2>Nyeste produkter</h2>
             <div class="produkt-slider">
@@ -232,7 +251,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/oesterstallerken.webp" alt="Østerstallerken">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/osterstallerken2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Østerstallerken</h3>
@@ -249,7 +267,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/sovsekande.webp" alt="Sovsekande">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/sovsekande2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Sovsekande</h3>
@@ -258,7 +275,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/tekande.webp" alt="Kaffekande">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/tekande2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Kaffekande</h3>
@@ -267,7 +283,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/isskaal.webp" alt="Isskaal">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/isskaal2.webp" alt="" class="hover-billede">
 
                         </div>
@@ -276,8 +291,7 @@
                     </a>
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
-                            <img src="img/olieeddikesaet.webp" alt="Olie og eddikesaet">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
+                            <img src="img/olieeddikesaet.webp" alt="Olie- og eddikesæt">
                             <img src="img/olieeddikesaet2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Olie & Eddike-sæt</h3>
@@ -285,8 +299,7 @@
                     </a>
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
-                            <img src="img/Saebeskaal.webp" alt="Saebeskaal">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
+                            <img src="img/Saebeskaal.webp" alt="Sæbeskål">
                             <img src="img/Saebeskaal2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Sæbeskål</h3>
@@ -301,7 +314,7 @@
             </div>
         </section>
 
-        <!-- Udvalgte favoritter (priser på 000 kr skal rettes) -->
+        <!-- Udvalgte favoritter -->
         <section class="produkt-sektion">
             <h2>Udvalgte favoritter</h2>
             <div class="produkt-slider">
@@ -323,7 +336,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/krukke.webp" alt="Gammel fransk lerkrukke">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/krukke2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Lerkrukke</h3>
@@ -332,7 +344,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/aspagrestallerken.webp" alt="Aspargestallerken fra Sarreguemines">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/aspagrestallerken2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Asparges tallerken</h3>
@@ -341,7 +352,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/bestikholder.webp" alt="Bestikholder">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/bestikholder2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Bestikholder</h3>
@@ -350,7 +360,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/serviteur.webp" alt="Serviteur">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/serviteur2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Serviteur</h3>
@@ -359,7 +368,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/kop.webp" alt="Kopper">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/kop2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Viandox kop</h3>
@@ -368,7 +376,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/tallerken.webp" alt="Tallerken">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/Tallerken2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>St. Amand- MARIE-LOUISE</h3>
@@ -377,7 +384,6 @@
                     <a href="#" class="produkt-kort">
                         <div class="produkt-billede">
                             <img src="img/Bonbonniere.webp" alt="Bonbonniere">
-                            <!-- Andet billede vises ved hover. Tom alt, da det er samme produkt -->
                             <img src="img/Bonbonniere2.webp" alt="" class="hover-billede">
                         </div>
                         <h3>Bonbonnierer</h3>
