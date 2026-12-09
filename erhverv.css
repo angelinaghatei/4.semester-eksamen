@@ -1,2 +1,156 @@
 /* ERHVERV - kun styles til erhverv.html (bruges sammen med style.css) */
 
+/* =========================================
+   ERHVERV
+   ========================================= */
+.erhverv-indhold {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4.5rem 1.2rem 5rem;
+}
+
+.erhverv-indhold h2 {
+    font-size: 2.1rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+}
+
+.erhverv-indhold p {
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+.erhverv-indhold strong {
+    font-weight: 600;
+}
+
+.erhverv-indhold a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- Zigzag: billede og tekst ved siden af hinanden ---------- */
+.zigzag {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.zigzag img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+/* Omvendt: billedet flyttes til højre med order */
+.zigzag-omvendt img {
+    order: 2;
+    /* Udsnit af forrude-billedet: 1. tal = vandret, 2. tal = lodret (50% 50% = midten) */
+    object-position: 70% 90%;
+}
+
+/* Luft mellem to afsnit i samme tekstblok */
+.zigzag p + p {
+    margin-top: 1rem;
+}
+
+/* ---------- Produkteksempler: fire små billeder på række ---------- */
+.produkt-eksempler {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin: 3rem 0 5rem;
+}
+
+.produkt-eksempler img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--kort-kant);
+}
+
+.produkt-eksempler figcaption {
+    margin-top: 0.6rem;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+/* ---------- Kontaktoplysninger + showroom i én boks ---------- */
+.erhverv-info-boks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 5rem;
+    padding: 2.5rem 0;
+    background-color: var(--boks);
+    border: 2px solid var(--tekst);
+    border-radius: 10px;
+}
+
+.erhverv-info-boks section {
+    padding: 0 2.5rem;
+}
+
+/* Tynd streg mellem de to kolonner */
+.erhverv-info-boks section + section {
+    border-left: 1px solid var(--kort-kant);
+}
+
+.erhverv-info-boks h2 {
+    font-size: 1.8rem;
+}
+
+.erhverv-info-boks p {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   MOBIL
+   ========================================= */
+@media (max-width: 800px) {
+    .erhverv-indhold {
+        padding: 3rem 1.2rem 4rem;
+    }
+
+    .erhverv-indhold h2,
+    .erhverv-info-boks h2 {
+        font-size: 1.7rem;
+    }
+
+    .erhverv-indhold p {
+        font-size: 1rem;
+    }
+
+    /* Billede altid øverst, tekst under */
+    .zigzag {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .zigzag-omvendt img {
+        order: 0;
+    }
+
+    .produkt-eksempler {
+        grid-template-columns: 1fr 1fr;
+        margin: 2.5rem 0 3.5rem;
+    }
+
+    .erhverv-info-boks {
+        grid-template-columns: 1fr;
+        margin-top: 3.5rem;
+        padding: 1.5rem 0;
+    }
+
+    .erhverv-info-boks section {
+        padding: 0 1.5rem;
+    }
+
+    /* Stregen ligger vandret mellem de to dele på mobil */
+    .erhverv-info-boks section + section {
+        border-left: none;
+        border-top: 1px solid var(--kort-kant);
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+    }
+}
