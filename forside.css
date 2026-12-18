@@ -230,6 +230,9 @@
     gap: 1.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* Snap-punktet tager højde for padding'en. Ellers scroller listen 1.2rem
+       ved indlæsning, og Chrome stopper LCP-målingen (Lighthouse: NO_LCP) */
+    scroll-padding-inline: 1.2rem;
     scroll-behavior: smooth;
     padding: 2px 1.2rem 4px; /* lidt luft i top og bund, så kortenes kant ikke bliver skåret af */
     scrollbar-width: none; /* skjul scrollbar (Firefox) */

@@ -29,7 +29,7 @@
                     <path d="M2 5h20M2 12h20M2 19h20" />
                 </svg>
             </button>
-            <button class="ikon soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
+            <button class="soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
                 <svg viewBox="0 0 24 24">
                     <circle cx="10" cy="10" r="7" />
                     <path d="M15 15l7 6" />
@@ -44,7 +44,7 @@
 
         <!-- Navigation + ikoner -->
         <div class="nav-wrapper">
-            <!-- På mobil bliver nav til en menu, der glider ind fra venstre -->
+            <!-- Mobil menu -->
             <nav id="hovedmenu" class="hovedmenu">
                 <button class="luk-menu" aria-label="Luk menu">
                     <svg viewBox="0 0 24 24">
@@ -57,55 +57,57 @@
                         <a href="#">Produkter</a>
                         <!-- Kun på mobil: folder undermenuen ud -->
                         <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Produkter">
-                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
                         </button>
                         <div class="undermenu">
-                        <div>
-                            <a href="#" class="undermenu-titel">Bordet</a>
-                            <ul>
-                                <li><a href="#">Serveringsbakker &amp; fade</a></li>
-                                <li><a href="#">Bestik &amp; bestikholdere</a></li>
-                                <li><a href="#">Café au lait-skåle (bols)</a></li>
-                                <li><a href="#">Kopper</a></li>
-                                <li><a href="#">Kander</a></li>
-                                <li><a href="#">Tallerkener</a></li>
-                                <li><a href="#">Østerstallerkener &amp; fade</a></li>
-                                <li><a href="#">Bordet diverse</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <a href="#" class="undermenu-titel">Baren</a>
-                            <ul>
-                                <li><a href="#">Askebægre</a></li>
-                                <li><a href="#">Champagnekølere</a></li>
-                                <li><a href="#">Cocktailshakere</a></li>
-                                <li><a href="#">Karafler</a></li>
-                                <li><a href="#">Isspande</a></li>
-                                <li><a href="#">Tilbehør</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <a href="#" class="undermenu-titel">Desserten</a>
-                            <ul>
-                                <li><a href="#">Coupelles</a></li>
-                                <li><a href="#">Isskåle</a></li>
-                                <li><a href="#">Bonbonnierer</a></li>
-                                <li><a href="#">Opsatser</a></li>
-                                <li><a href="#">Tilbehør</a></li>
-                            </ul>
-                        </div>
-                        <div>
-                            <a href="#" class="undermenu-titel">Indretning</a>
-                            <ul>
-                                <li><a href="#">Confitglas</a></li>
-                                <li><a href="#">Vaser</a></li>
-                                <li><a href="#">Krukker</a></li>
-                                <li><a href="#">Lysestager</a></li>
-                                <li><a href="#">Plakater &amp; billeder</a></li>
-                                <li><a href="#">Dekorativ opbevaring</a></li>
-                                <li><a href="#">Diverse indretning</a></li>
-                            </ul>
-                        </div>
+                            <div>
+                                <a href="#" class="undermenu-titel">Bordet</a>
+                                <ul>
+                                    <li><a href="#">Serveringsbakker &amp; fade</a></li>
+                                    <li><a href="#">Bestik &amp; bestikholdere</a></li>
+                                    <li><a href="#">Café au lait-skåle (bols)</a></li>
+                                    <li><a href="#">Kopper</a></li>
+                                    <li><a href="#">Kander</a></li>
+                                    <li><a href="#">Tallerkener</a></li>
+                                    <li><a href="#">Østerstallerkener &amp; fade</a></li>
+                                    <li><a href="#">Bordet diverse</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="#" class="undermenu-titel">Baren</a>
+                                <ul>
+                                    <li><a href="#">Askebægre</a></li>
+                                    <li><a href="#">Champagnekølere</a></li>
+                                    <li><a href="#">Cocktailshakere</a></li>
+                                    <li><a href="#">Karafler</a></li>
+                                    <li><a href="#">Isspande</a></li>
+                                    <li><a href="#">Tilbehør</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="#" class="undermenu-titel">Desserten</a>
+                                <ul>
+                                    <li><a href="#">Coupelles</a></li>
+                                    <li><a href="#">Isskåle</a></li>
+                                    <li><a href="#">Bonbonnierer</a></li>
+                                    <li><a href="#">Opsatser</a></li>
+                                    <li><a href="#">Tilbehør</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="#" class="undermenu-titel">Indretning</a>
+                                <ul>
+                                    <li><a href="#">Confitglas</a></li>
+                                    <li><a href="#">Vaser</a></li>
+                                    <li><a href="#">Krukker</a></li>
+                                    <li><a href="#">Lysestager</a></li>
+                                    <li><a href="#">Plakater &amp; billeder</a></li>
+                                    <li><a href="#">Dekorativ opbevaring</a></li>
+                                    <li><a href="#">Diverse indretning</a></li>
+                                </ul>
+                            </div>
                         </div>
                     </li>
                     <li><a href="erhverv.html" aria-current="page">Til erhverv</a></li>
@@ -115,7 +117,9 @@
                         <a href="index.html#om-os">Om os</a>
                         <!-- Kun på mobil: folder undermenuen ud -->
                         <button class="undermenu-knap" aria-expanded="false" aria-label="Vis undermenu for Om os">
-                            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
                         </button>
                         <div class="undermenu">
                             <ul>
@@ -145,7 +149,8 @@
                     </svg>
                 </a>
                 <!-- Søg her vises kun på desktop - på mobil ligger den ved burgeren -->
-                <button class="ikon-soeg-desktop soeg-knap" aria-label="Søg" aria-expanded="false" aria-controls="soegefelt">
+                <button class="ikon-soeg-desktop soeg-knap" aria-label="Søg" aria-expanded="false"
+                    aria-controls="soegefelt">
                     <svg viewBox="0 0 24 24">
                         <circle cx="10" cy="10" r="7" />
                         <path d="M15 15l7 6" />
@@ -177,7 +182,7 @@
         </section>
 
         <div class="erhverv-indhold">
-            <!-- 1. Billede til venstre, tekst til højre -->
+            <!-- Billede til venstre, tekst til højre -->
             <section class="zigzag">
                 <img src="img/blomster.webp" alt="Vase">
                 <div>
@@ -209,7 +214,7 @@
                 </figure>
             </div>
 
-            <!-- 2. Tekst til venstre, billede til højre -->
+            <!-- Tekst til venstre, billede til højre -->
             <section class="zigzag zigzag-omvendt">
                 <img src="img/forrude.webp" alt="Udstillingsvinduet i Franske Brocantes butik på Frederiksberg">
                 <div>
@@ -221,7 +226,7 @@
                 </div>
             </section>
 
-            <!-- 3. Kontaktoplysninger og showroom side om side i én boks -->
+            <!-- Kontaktoplysninger og showroom -->
             <div class="erhverv-info-boks">
                 <section>
                     <h2>Kontaktoplysninger</h2>
